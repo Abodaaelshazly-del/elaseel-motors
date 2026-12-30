@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>معرض الأصيل للسيارات | بيع وشراء وإيجار</title>
+<meta name="description" content="معرض الأصيل للسيارات — بيع وشراء وإيجار أحدث الموديلات في مصر. سيارات مفحوصة بالكامل، تقسيط ميسر، وتجربة قيادة مجانية." />
+<meta name="theme-color" content="#0a0a0c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0a0c'/%3E%3Cpath d='M18 62h64l-6-16a8 8 0 0 0-7-5H31a8 8 0 0 0-7 5z' fill='%23e6b34a'/%3E%3Ccircle cx='32' cy='66' r='7' fill='%23fff'/%3E%3Ccircle cx='68' cy='66' r='7' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader">
+  <div class="loader__mark">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M18 62h64l-6-16a8 8 0 0 0-7-5H31a8 8 0 0 0-7 5z" />
+      <circle cx="32" cy="66" r="6" />
+      <circle cx="68" cy="66" r="6" />
+    </svg>
+  </div>
+  <div class="loader__bar"><span></span></div>
+  <p>معرض الأصيل</p>
+</div>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner container">
+    <a href="#top" class="brand">
+      <span class="brand__mark">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M18 62h64l-6-16a8 8 0 0 0-7-5H31a8 8 0 0 0-7 5z" />
+          <circle cx="32" cy="66" r="6" />
+          <circle cx="68" cy="66" r="6" />
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong>معرض الأصيل</strong>
+        <small>سيارات مختارة بعناية</small>
+      </span>
+    </a>
+
+    <nav class="nav__links" id="navLinks">
+      <a href="#top">الرئيسية</a>
+      <a href="#inventory">المعروضات</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#why">ليه الأصيل</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a href="tel:+201000000000" class="nav__phone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1z"/></svg>
+        <span>0100 000 0000</span>
+      </a>
+      <a href="#inventory" class="btn btn--gold btn--sm">استعرض السيارات</a>
+      <button class="nav__burger" id="burger" aria-label="القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__glow hero__glow--1"></div>
+  <div class="hero__glow hero__glow--2"></div>
+  <div class="hero__grid"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <span class="pill reveal">
+        <span class="pill__dot"></span>
+        أكثر من 250 سيارة تم تسليمها في 2026
+      </span>
+
+      <h1 class="reveal" data-delay="1">
+        سيارتك القادمة<br />
+        <span class="grad">تبدأ من هنا</span>
+      </h1>
+
+      <p class="hero__lead reveal" data-delay="2">
+        بيع، شراء، وإيجار سيارات مفحوصة بالكامل بضمان حقيقي.
+        اختار عربيتك، احجز تجربة قيادة، والباقي علينا.
+      </p>
+
+      <div class="hero__cta reveal" data-delay="3">
+        <a href="#inventory" class="btn btn--gold">
+          استعرض المعروضات
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#contact" class="btn btn--ghost">احجز تجربة قيادة</a>
+      </div>
+
+      <div class="hero__stats reveal" data-delay="4">
+        <div class="stat">
+          <b class="counter" data-target="250" data-suffix="+">0</b>
+          <span>سيارة مسلّمة</span>
+        </div>
+        <div class="stat">
+          <b class="counter" data-target="12" data-suffix=" سنة">0</b>
+          <span>خبرة في السوق</span>
+        </div>
+        <div class="stat">
+          <b class="counter" data-target="98" data-suffix="%">0</b>
+          <span>رضا العملاء</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__visual reveal" data-delay="2">
+      <div class="hero__card" id="heroCard">
+        <div class="hero__cardTop">
+          <span class="chip chip--live"><i></i> متاحة الآن</span>
+          <span class="hero__cardPrice">1,850,000 <small>ج.م</small></span>
+        </div>
+        <div class="hero__car" id="heroCar"></div>
+        <div class="hero__cardBottom">
+          <div>
+            <strong>مرسيدس C200 AMG</strong>
+            <small>2024 · 12,000 كم · أوتوماتيك</small>
+          </div>
+          <a href="#inventory" class="miniLink">التفاصيل
+            <svg viewBox="0 0 24 24"><path d="M10 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="float float--a">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.4L21 11l-6.6 2.6L12 20l-2.4-6.4L3 11l6.6-2.6z"/></svg>
+        <div><strong>فحص 120 نقطة</strong><small>تقرير كامل مع كل عربية</small></div>
+      </div>
+
+      <div class="float float--b">
+        <svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong>ضمان سنة</strong><small>على الموتور والفتيس</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll">
+    <span>انزل للأسفل</span>
+    <i></i>
+  </div>
+</section>
+
+<!-- ============ BRANDS MARQUEE ============ -->
+<section class="marquee" aria-label="الماركات المتوفرة">
+  <div class="marquee__track">
+    <div class="marquee__row" id="marqueeRow"></div>
+    <div class="marquee__row" aria-hidden="true" id="marqueeRow2"></div>
+  </div>
+</section>
+
+<!-- ============ INVENTORY ============ -->
+<section class="section inventory" id="inventory">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <span class="kicker reveal">المعروضات</span>
+        <h2 class="reveal" data-delay="1">اختار اللي يناسبك</h2>
+        <p class="section__sub reveal" data-delay="2">
+          كل عربية في المعرض مفحوصة ومصوّرة بالكامل، والأسعار محدثة يوميًا.
+        </p>
+      </div>
+      <div class="segmented reveal" data-delay="2" role="tablist" aria-label="نوع العرض">
+        <button class="segmented__btn is-active" data-mode="sale" role="tab" aria-selected="true">للبيع</button>
+        <button class="segmented__btn" data-mode="rent" role="tab" aria-selected="false">للإيجار</button>
+      </div>
+    </div>
+
+    <div class="filters reveal" data-delay="3">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="searchInput" placeholder="ابحث بالماركة أو الموديل…" aria-label="بحث" />
+      </div>
+
+      <div class="selectWrap">
+        <select id="brandFilter" aria-label="الماركة">
+          <option value="all">كل الماركات</option>
+        </select>
+        <svg class="selectWrap__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+
+      <div class="selectWrap">
+        <select id="typeFilter" aria-label="نوع السيارة">
+          <option value="all">كل الفئات</option>
+          <option value="سيدان">سيدان</option>
+          <option value="SUV">SUV</option>
+          <option value="هاتشباك">هاتشباك</option>
+          <option value="كوبيه">كوبيه</option>
+          <option value="بيك أب">بيك أب</option>
+        </select>
+        <svg class="selectWrap__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+
+      <div class="selectWrap">
+        <select id="sortFilter" aria-label="الترتيب">
+          <option value="featured">الأحدث إضافة</option>
+          <option value="priceAsc">الأقل سعرًا</option>
+          <option value="priceDesc">الأعلى سعرًا</option>
+          <option value="yearDesc">الأحدث موديلًا</option>
+        </select>
+        <svg class="selectWrap__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+
+      <button class="btn btn--ghost btn--sm" id="resetFilters">مسح الفلاتر</button>
+    </div>
+
+    <div class="resultsBar">
+      <span id="resultsCount">—</span>
+      <span class="resultsBar__hint" id="modeHint">أسعار الكاش شاملة الضريبة</span>
+    </div>
+
+    <div class="grid" id="carGrid" aria-live="polite"></div>
+
+    <div class="empty" id="emptyState" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <h3>مفيش نتايج مطابقة</h3>
+      <p>جرّب تشيل فلتر أو تدور باسم تاني.</p>
+      <button class="btn btn--gold btn--sm" id="emptyReset">شوف كل السيارات</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <span class="kicker reveal">خدماتنا</span>
+      <h2 class="reveal" data-delay="1">أكتر من مجرد معرض</h2>
+      <p class="section__sub reveal" data-delay="2">بنسهّل عليك كل خطوة من أول ما تختار لحد ما تستلم المفتاح.</p>
+    </div>
+
+    <div class="services__grid">
+      <article class="svc reveal" data-delay="1">
+        <span class="svc__icon">
+          <svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>بيع عربيتك</h3>
+        <p>تقييم مجاني في نفس اليوم، وعرض سعر واضح من غير مفاوضات مرهقة. بنشتري كاش أو بالوكالة.</p>
+        <span class="svc__num">01</span>
+      </article>
+
+      <article class="svc reveal" data-delay="2">
+        <span class="svc__icon">
+          <svg viewBox="0 0 24 24"><path d="M3 7h13l5 5v5H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </span>
+        <h3>شراء بضمان</h3>
+        <p>كل عربية بتعدي فحص 120 نقطة، وبتجيلك مع ضمان سنة على الموتور والفتيس وتقرير حالة موثّق.</p>
+        <span class="svc__num">02</span>
+      </article>
+
+      <article class="svc reveal" data-delay="3">
+        <span class="svc__icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <h3>إيجار مرن</h3>
+        <p>يومي، أسبوعي، أو شهري. بحدود كيلومترات واضحة، توصيل لحد باب البيت، وبدون تعقيدات ورقية.</p>
+        <span class="svc__num">03</span>
+      </article>
+
+      <article class="svc reveal" data-delay="4">
+        <span class="svc__icon">
+          <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 10.5h19" stroke="currentColor" stroke-width="1.8"/></svg>
+        </span>
+        <h3>تقسيط ميسر</h3>
+        <p>بنشتغل مع أكبر البنوك وشركات التمويل، ومقدم يبدأ من 15% بأقساط لحد 60 شهر.</p>
+        <span class="svc__num">04</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY / STATS ============ -->
+<section class="section why" id="why">
+  <div class="container why__inner">
+    <div class="why__visual reveal">
+      <div class="why__frame">
+        <div class="why__scene" id="whyScene"></div>
+        <div class="why__badge">
+          <b>120</b>
+          <span>نقطة فحص</span>
+        </div>
+      </div>
+      <div class="why__ring"></div>
+    </div>
+
+    <div class="why__copy">
+      <span class="kicker reveal">ليه الأصيل</span>
+      <h2 class="reveal" data-delay="1">شفافية كاملة من أول دقيقة</h2>
+      <p class="section__sub reveal" data-delay="2">
+        مفيش مفاجآت بعد الشراء. كل تفصيلة في العربية مكتوبة قبل ما تدفع مليم، والتاريخ كله موثّق.
+      </p>
+
+      <ul class="checks">
+        <li class="reveal" data-delay="2">
+          <span class="checks__tick"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><strong>تقرير فحص مستقل</strong><p>تقرير مصوّر لكل عربية، من غير أي تعديل في العدّاد أو الحوادث.</p></div>
+        </li>
+        <li class="reveal" data-delay="3">
+          <span class="checks__tick"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><strong>سعر نهائي واضح</strong><p>السعر اللي بتشوفه هو اللي بتدفعه، شامل الضريبة ومصاريف النقل.</p></div>
+        </li>
+        <li class="reveal" data-delay="4">
+          <span class="checks__tick"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><strong>استرجاع خلال 7 أيام</strong><p>لو غير راضي لأي سبب، بنستلمها ونرجّع المبلغ خلال أسبوع.</p></div>
+        </li>
+      </ul>
+
+      <a href="#contact" class="btn btn--gold reveal" data-delay="5">كلمنا على واتساب</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section voices">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <span class="kicker reveal">آراء العملاء</span>
+      <h2 class="reveal" data-delay="1">ناس جربت وارتاحت</h2>
+    </div>
+
+    <div class="voices__grid">
+      <figure class="voice reveal" data-delay="1">
+        <div class="voice__stars">★★★★★</div>
+        <blockquote>اشتريت كيا سبورتاج، وكل حاجة كانت زي ما الشرح بالظبط. حتى مشكلة بسيطة في المساحات صلحوها قبل التسليم من غير ما أطلب.</blockquote>
+        <figcaption><span class="voice__ava">م</span><div><strong>محمود س.</strong><small>مهندس — القاهرة الجديدة</small></div></figcaption>
+      </figure>
+
+      <figure class="voice reveal" data-delay="2">
+        <div class="voice__stars">★★★★★</div>
+        <blockquote>أجّرت عربية أسبوع للشغل، التوصيل كان في الميعاد والموديل كان أعلى من اللي طلبته. تجربة مريحة جدًا.</blockquote>
+        <figcaption><span class="voice__ava">ن</span><div><strong>نورا ع.</strong><small>صاحبة شركة — المعادي</small></div></figcaption>
+      </figure>
+
+      <figure class="voice reveal" data-delay="3">
+        <div class="voice__stars">★★★★★</div>
+        <blockquote>بعت عربيتي القديمة. قدروا السعر في نص ساعة ودفعوا كاش في نفس اليوم. أول مرة أحس إن الموضوع سهل بالشكل ده.</blockquote>
+        <figcaption><span class="voice__ava">أ</span><div><strong>أحمد ح.</strong><small>محاسب — الجيزة</small></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="container contact__inner">
+    <div class="contact__copy">
+      <span class="kicker reveal">تواصل معنا</span>
+      <h2 class="reveal" data-delay="1">تعالى شوف بنفسك</h2>
+      <p class="section__sub reveal" data-delay="2">
+        ابعتلنا اللي بتدور عليه واحنا نرد عليك في أقل من ساعة. أو تعالى المعرض في أي وقت من 10 ص لـ 10 م.
+      </p>
+
+      <ul class="contact__list">
+        <li class="reveal" data-delay="2">
+          <span class="contact__ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <div><strong>عنوان المعرض</strong><p>طريق مصر إسكندرية الصحراوي، أمام مول مول مصر، الجيزة</p></div>
+        </li>
+        <li class="reveal" data-delay="3">
+          <span class="contact__ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1z"/></svg></span>
+          <div><strong>اتصل بنا</strong><p><a href="tel:+201000000000">0100 000 0000</a> · يوميًا 10 ص — 10 م</p></div>
+        </li>
+        <li class="reveal" data-delay="4">
+          <span class="contact__ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div><strong>إيميل</strong><p><a href="mailto:hello@elaseel-motors.com">hello@elaseel-motors.com</a></p></div>
+        </li>
+      </ul>
+    </div>
+
+    <form class="contact__form reveal" data-delay="2" id="contactForm" novalidate>
+      <div class="field">
+        <label for="cName">الاسم</label>
+        <input id="cName" name="name" type="text" placeholder="اسمك الكامل" required />
+      </div>
+      <div class="field">
+        <label for="cPhone">رقم الموبايل</label>
+        <input id="cPhone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required />
+      </div>
+      <div class="field">
+        <label for="cInterest">مهتم بـ</label>
+        <select id="cInterest" name="interest">
+          <option>شراء سيارة</option>
+          <option>إيجار سيارة</option>
+          <option>بيع سيارتي</option>
+          <option>تقسيط / تمويل</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cMsg">رسالتك</label>
+        <textarea id="cMsg" name="message" rows="4" placeholder="اكتب الموديل أو الميزانية اللي في بالك…"></textarea>
+      </div>
+      <button type="submit" class="btn btn--gold btn--block">
+        ابعت الطلب
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="formNote">بالضغط على "ابعت الطلب" إنت موافق إننا نتواصل معاك بخصوص استفسارك.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="#top" class="brand">
+        <span class="brand__mark">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M18 62h64l-6-16a8 8 0 0 0-7-5H31a8 8 0 0 0-7 5z" />
+            <circle cx="32" cy="66" r="6" />
+            <circle cx="68" cy="66" r="6" />
+          </svg>
+        </span>
+        <span class="brand__text"><strong>معرض الأصيل</strong><small>سيارات مختارة بعناية</small></span>
+      </a>
+      <p>بنبيع ونشتري ونأجّر سيارات بضمان حقيقي وشفافية كاملة. من 2014 في السوق المصري.</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>المعرض</h4>
+      <a href="#inventory">سيارات للبيع</a>
+      <a href="#inventory">سيارات للإيجار</a>
+      <a href="#services">بيع عربيتك</a>
+      <a href="#services">التقسيط</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>معلومات</h4>
+      <a href="#why">ليه الأصيل</a>
+      <a href="#contact">تواصل معنا</a>
+      <a href="#contact">الأسئلة الشائعة</a>
+      <a href="#contact">سياسة الاسترجاع</a>
+    </div>
+
+    <div class="footer__col footer__col--social">
+      <h4>تابعنا</h4>
+      <div class="socials">
+        <a href="#" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.2c0-.9.2-1.4 1.5-1.4h1.4V5.1c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7V11H8.2v3h2.4v7z"/></svg></a>
+        <a href="#" aria-label="إنستجرام"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.1"/></svg></a>
+        <a href="#" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm4.6 12.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.7-.2-1.5-.5-3-2-3.8-3.6-.4-.8-.4-1.5-.2-2 .1-.4.6-1 1-1.1.2-.1.4-.1.6 0 .2 0 .3.1.4.4l.6 1.3c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6.4.7 1.1 1.3 1.8 1.6.3.1.4.1.6-.1l.5-.6c.2-.2.3-.2.5-.1l1.3.7c.2.1.3.2.3.4 0 .2 0 .6-.1.8z"/></svg></a>
+      </div>
+      <p class="footer__note">بنرد على واتساب في دقايق.</p>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <span>© <span id="year">2026</span> معرض الأصيل للسيارات. كل الحقوق محفوظة.</span>
+    <span class="footer__made">صُمّم وطُوّر بعناية</span>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" role="document">
+    <button class="modal__close" data-close aria-label="إغلاق">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="modal__body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast__ic"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span id="toastText">تم إرسال الطلب</span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
