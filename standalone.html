@@ -6,7 +6,7 @@
 <title>معرض الأصيل للسيارات | بيع وشراء وإيجار</title>
 <meta name="description" content="معرض الأصيل للسيارات — بيع وشراء وإيجار أحدث الموديلات في مصر. سيارات مفحوصة بالكامل، تقسيط ميسر، وتجربة قيادة مجانية." />
 <meta name="theme-color" content="#0a0a0c" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0a0c'/%3E%3Cpath d='M18 62h64l-6-16a8 8 0 0 0-7-5H31a8 8 0 0 0-7 5z' fill='%23e6b34a'/%3E%3Ccircle cx='32' cy='66' r='7' fill='%23fff'/%3E%3Ccircle cx='68' cy='66' r='7' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0a0c'/%3E%3Cpath d='M18 62h64l-6-16a8 8 0 0 0-7-5H31a8 8 0 0 0-7 5z' fill='%23d51b26'/%3E%3Ccircle cx='32' cy='66' r='7' fill='%23fff'/%3E%3Ccircle cx='68' cy='66' r='7' fill='%23fff'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
@@ -26,10 +26,9 @@
   --text:          #f4f4f6;
   --muted:         #9a9aa6;
   --muted-2:       #6f6f7c;
-  --gold:          #e6b34a;
-  --gold-2:        #f7d27e;
-  --gold-deep:     #b8892c;
-  --green:         #3ddc97;
+  --accent:        #d51b26;   /* primary red */
+  --accent-2:      #ff5f68;   /* bright red: text, prices, icons on black */
+  --accent-deep:   #8f0a14;   /* deep red: gradient end, glows */
   --radius:        20px;
   --radius-sm:     14px;
   --shadow:        0 30px 70px -30px rgba(0,0,0,.9);
@@ -59,7 +58,7 @@ button{ font-family:inherit; cursor:pointer; }
 h1,h2,h3,h4{ margin:0; line-height:1.25; font-weight:900; letter-spacing:-.01em; }
 p{ margin:0; }
 ul{ margin:0; padding:0; list-style:none; }
-::selection{ background:var(--gold); color:#0a0a0c; }
+::selection{ background:var(--accent); color:#fff; }
 
 .container{ width:100%; max-width:var(--container); margin-inline:auto; padding-inline:24px; }
 .section{ padding:110px 0; position:relative; }
@@ -68,7 +67,7 @@ ul{ margin:0; padding:0; list-style:none; }
 ::-webkit-scrollbar{ width:10px; }
 ::-webkit-scrollbar-track{ background:#0a0a0d; }
 ::-webkit-scrollbar-thumb{ background:#26262f; border-radius:99px; border:2px solid #0a0a0d; }
-::-webkit-scrollbar-thumb:hover{ background:var(--gold-deep); }
+::-webkit-scrollbar-thumb:hover{ background:var(--accent-deep); }
 
 /* ============================================================
    LOADER
@@ -81,7 +80,7 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 .loader.is-done{ opacity:0; visibility:hidden; }
 .loader__mark svg{ width:64px; height:64px; }
-.loader__mark path{ fill:var(--gold); }
+.loader__mark path{ fill:var(--accent); }
 .loader__mark circle{ fill:#fff; }
 .loader__mark{
   animation:markPop 1.4s var(--ease) infinite;
@@ -96,7 +95,7 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 .loader__bar span{
   display:block; height:100%; width:40%; border-radius:99px;
-  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
   animation:barSlide 1.1s linear infinite;
 }
 @keyframes barSlide{ from{ transform:translateX(-120%);} to{ transform:translateX(320%);} }
@@ -108,8 +107,8 @@ ul{ margin:0; padding:0; list-style:none; }
 /* ---------- scroll progress ---------- */
 .scroll-progress{
   position:fixed; top:0; right:0; height:2px; width:0;
-  background:linear-gradient(90deg,var(--gold-deep),var(--gold-2));
-  z-index:900; box-shadow:0 0 18px rgba(230,179,74,.7);
+  background:linear-gradient(90deg,var(--accent-deep),var(--accent-2));
+  z-index:900; box-shadow:0 0 18px rgba(213,27,38,.7);
   transition:width .1s linear;
 }
 
@@ -136,13 +135,13 @@ ul{ margin:0; padding:0; list-style:none; }
 .brand__mark{
   width:42px; height:42px; border-radius:13px; flex:0 0 auto;
   display:grid; place-items:center;
-  background:linear-gradient(150deg,rgba(230,179,74,.22),rgba(230,179,74,.04));
-  border:1px solid rgba(230,179,74,.35);
+  background:linear-gradient(150deg,rgba(213,27,38,.22),rgba(213,27,38,.04));
+  border:1px solid rgba(213,27,38,.35);
   transition:transform .5s var(--ease), box-shadow .5s;
 }
-.brand:hover .brand__mark{ transform:rotate(-8deg) scale(1.05); box-shadow:0 0 26px rgba(230,179,74,.35); }
+.brand:hover .brand__mark{ transform:rotate(-8deg) scale(1.05); box-shadow:0 0 26px rgba(213,27,38,.35); }
 .brand__mark svg{ width:26px; height:26px; }
-.brand__mark path{ fill:var(--gold); }
+.brand__mark path{ fill:var(--accent); }
 .brand__mark circle{ fill:#fff; }
 .brand__text{ display:grid; line-height:1.15; }
 .brand__text strong{ font-size:16px; font-weight:900; }
@@ -156,7 +155,7 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 .nav__links a::after{
   content:""; position:absolute; bottom:4px; right:14px; left:14px; height:1.5px;
-  background:var(--gold); transform:scaleX(0); transform-origin:right;
+  background:var(--accent); transform:scaleX(0); transform-origin:right;
   transition:transform .45s var(--ease);
 }
 .nav__links a:hover{ color:var(--text); }
@@ -170,7 +169,7 @@ ul{ margin:0; padding:0; list-style:none; }
   font-size:13.5px; font-weight:700; color:var(--muted);
   transition:color .3s;
 }
-.nav__phone svg{ width:16px; height:16px; fill:var(--gold); }
+.nav__phone svg{ width:16px; height:16px; fill:var(--accent); }
 .nav__phone:hover{ color:var(--text); }
 
 .nav__burger{
@@ -202,20 +201,20 @@ ul{ margin:0; padding:0; list-style:none; }
 .btn:hover{ transform:translateY(-2px); }
 .btn:active{ transform:translateY(0) scale(.985); }
 
-.btn--gold{
-  background:linear-gradient(135deg,var(--gold-2),var(--gold) 45%,var(--gold-deep));
-  box-shadow:0 14px 34px -14px rgba(230,179,74,.75), inset 0 1px 0 rgba(255,255,255,.4);
-  color:#141005;
+.btn--accent{
+  background:linear-gradient(135deg,var(--accent),#b3121e 55%,var(--accent-deep));
+  box-shadow:0 14px 34px -14px rgba(213,27,38,.75), inset 0 1px 0 rgba(255,255,255,.22);
+  color:#fff;
 }
-.btn--gold::after{
+.btn--accent::after{
   content:""; position:absolute; inset:0;
   background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.55) 45%,transparent 62%);
   transform:translateX(-130%);
   transition:transform .9s var(--ease);
 }
-.btn--gold:hover::after{ transform:translateX(130%); }
-.btn--gold:hover{ box-shadow:0 20px 44px -16px rgba(230,179,74,.9), inset 0 1px 0 rgba(255,255,255,.5); }
-.btn--gold:hover svg{ transform:translateX(-4px); }
+.btn--accent:hover::after{ transform:translateX(130%); }
+.btn--accent:hover{ box-shadow:0 20px 44px -16px rgba(213,27,38,.9), inset 0 1px 0 rgba(255,255,255,.5); }
+.btn--accent:hover svg{ transform:translateX(-4px); }
 
 .btn--ghost{
   background:rgba(255,255,255,.045);
@@ -223,7 +222,7 @@ ul{ margin:0; padding:0; list-style:none; }
   color:var(--text);
   backdrop-filter:blur(8px);
 }
-.btn--ghost:hover{ background:rgba(255,255,255,.09); border-color:rgba(230,179,74,.5); }
+.btn--ghost:hover{ background:rgba(255,255,255,.09); border-color:rgba(213,27,38,.5); }
 
 .btn--sm{ padding:10px 18px; font-size:13px; }
 .btn--block{ width:100%; }
@@ -243,7 +242,7 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 .hero__glow--1{
   width:640px; height:640px; top:-180px; left:-140px;
-  background:radial-gradient(circle,rgba(230,179,74,.26),transparent 65%);
+  background:radial-gradient(circle,rgba(213,27,38,.26),transparent 65%);
   animation:drift 18s ease-in-out infinite alternate;
 }
 .hero__glow--2{
@@ -277,14 +276,14 @@ ul{ margin:0; padding:0; list-style:none; }
   backdrop-filter:blur(6px);
 }
 .pill__dot{
-  width:7px; height:7px; border-radius:50%; background:var(--green);
-  box-shadow:0 0 0 0 rgba(61,220,151,.65);
+  width:7px; height:7px; border-radius:50%; background:var(--accent-2);
+  box-shadow:0 0 0 0 rgba(255,95,104,.65);
   animation:pulse 2.2s infinite;
 }
 @keyframes pulse{
-  0%  { box-shadow:0 0 0 0 rgba(61,220,151,.6); }
-  70% { box-shadow:0 0 0 9px rgba(61,220,151,0); }
-  100%{ box-shadow:0 0 0 0 rgba(61,220,151,0); }
+  0%  { box-shadow:0 0 0 0 rgba(255,95,104,.6); }
+  70% { box-shadow:0 0 0 9px rgba(255,95,104,0); }
+  100%{ box-shadow:0 0 0 0 rgba(255,95,104,0); }
 }
 
 .hero h1{
@@ -292,7 +291,7 @@ ul{ margin:0; padding:0; list-style:none; }
   line-height:1.06; margin:22px 0 20px; letter-spacing:-.025em;
 }
 .grad{
-  background:linear-gradient(100deg,var(--gold-2) 0%,var(--gold) 38%,#fff 72%,var(--gold-2) 100%);
+  background:linear-gradient(100deg,var(--accent-2) 0%,var(--accent) 38%,#fff 72%,var(--accent-2) 100%);
   background-size:220% 100%;
   -webkit-background-clip:text; background-clip:text;
   -webkit-text-fill-color:transparent; color:transparent;
@@ -316,7 +315,7 @@ ul{ margin:0; padding:0; list-style:none; }
   border:1px solid var(--line);
   transition:border-color .4s, transform .4s var(--ease), background .4s;
 }
-.stat:hover{ transform:translateY(-4px); border-color:rgba(230,179,74,.45); }
+.stat:hover{ transform:translateY(-4px); border-color:rgba(213,27,38,.45); }
 .stat b{ display:block; font-size:24px; font-weight:900; color:var(--text); letter-spacing:-.02em; }
 .stat span{ font-size:12px; color:var(--muted-2); }
 
@@ -324,29 +323,32 @@ ul{ margin:0; padding:0; list-style:none; }
 .hero__visual{ position:relative; }
 .hero__card{
   position:relative; border-radius:28px; padding:20px;
-  background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 60%,rgba(230,179,74,.05));
+  background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 60%,rgba(213,27,38,.05));
   border:1px solid var(--line-2);
   box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.09);
   backdrop-filter:blur(14px);
   transition:transform .6s var(--ease), box-shadow .6s;
   transform-style:preserve-3d;
 }
-.hero__card:hover{ box-shadow:0 40px 90px -34px rgba(0,0,0,1), 0 0 0 1px rgba(230,179,74,.28); }
+.hero__card:hover{ box-shadow:0 40px 90px -34px rgba(0,0,0,1), 0 0 0 1px rgba(213,27,38,.28); }
 .hero__cardTop{
   display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px;
 }
 .chip{
   display:inline-flex; align-items:center; gap:7px;
   padding:6px 12px; border-radius:99px; font-size:11.5px; font-weight:800;
-  background:rgba(61,220,151,.12); color:var(--green);
-  border:1px solid rgba(61,220,151,.3);
+  background:rgba(255,255,255,.06); color:var(--text);
+  border:1px solid var(--line-2);
 }
-.chip i{ width:6px; height:6px; border-radius:50%; background:var(--green); animation:pulse 2.2s infinite; }
-.hero__cardPrice{ font-size:19px; font-weight:900; color:var(--gold-2); }
+.chip i{ width:6px; height:6px; border-radius:50%; background:var(--accent-2); animation:pulse 2.2s infinite; }
+.hero__cardPrice{ font-size:19px; font-weight:900; color:var(--accent-2); }
 .hero__cardPrice small{ font-size:11.5px; color:var(--muted-2); font-weight:600; }
 
 .hero__car{ padding:10px 0 4px; }
-.hero__car svg{ width:100%; height:auto; filter:drop-shadow(0 26px 34px rgba(0,0,0,.65)); }
+.hero__car img{
+  width:100%; height:auto; display:block; border-radius:16px;
+  filter:drop-shadow(0 26px 34px rgba(0,0,0,.65));
+}
 
 .hero__cardBottom{
   display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
@@ -356,7 +358,7 @@ ul{ margin:0; padding:0; list-style:none; }
 .hero__cardBottom small{ font-size:11.5px; color:var(--muted-2); }
 .miniLink{
   display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:800;
-  color:var(--gold); white-space:nowrap;
+  color:var(--accent); white-space:nowrap;
 }
 .miniLink svg{ width:14px; height:14px; transition:transform .4s var(--ease); }
 .miniLink:hover svg{ transform:translateX(-4px); }
@@ -369,7 +371,7 @@ ul{ margin:0; padding:0; list-style:none; }
   box-shadow:0 22px 44px -22px rgba(0,0,0,.95);
   z-index:3;
 }
-.float svg{ width:18px; height:18px; fill:var(--gold); flex:0 0 auto; }
+.float svg{ width:18px; height:18px; fill:var(--accent); flex:0 0 auto; }
 .float strong{ display:block; font-size:12.5px; }
 .float small{ font-size:10.5px; color:var(--muted-2); }
 .float--a{ top:-80px; left:10px; animation:floaty 6s ease-in-out infinite; }
@@ -386,7 +388,7 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 .hero__scroll i{
   display:block; width:1px; height:38px;
-  background:linear-gradient(to bottom,var(--gold),transparent);
+  background:linear-gradient(to bottom,var(--accent),transparent);
   animation:scrollLine 2s var(--ease) infinite;
 }
 @keyframes scrollLine{
@@ -400,7 +402,7 @@ ul{ margin:0; padding:0; list-style:none; }
    ============================================================ */
 .marquee{
   border-block:1px solid var(--line);
-  background:linear-gradient(90deg,rgba(230,179,74,.04),transparent,rgba(230,179,74,.04));
+  background:linear-gradient(90deg,rgba(213,27,38,.04),transparent,rgba(213,27,38,.04));
   padding:22px 0; overflow:hidden;
   mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
@@ -415,9 +417,9 @@ ul{ margin:0; padding:0; list-style:none; }
   transition:color .4s;
 }
 .marquee__row span::after{
-  content:""; width:5px; height:5px; border-radius:50%; background:var(--gold-deep); opacity:.7;
+  content:""; width:5px; height:5px; border-radius:50%; background:var(--accent-deep); opacity:.7;
 }
-.marquee__row span:hover{ color:var(--gold-2); }
+.marquee__row span:hover{ color:var(--accent-2); }
 @keyframes slide{ from{ transform:translateX(0);} to{ transform:translateX(50%);} }
 
 /* ============================================================
@@ -433,10 +435,10 @@ ul{ margin:0; padding:0; list-style:none; }
 .kicker{
   display:inline-flex; align-items:center; gap:9px;
   font-size:11.5px; font-weight:900; letter-spacing:.28em; text-transform:uppercase;
-  color:var(--gold);
+  color:var(--accent);
 }
 .kicker::before{
-  content:""; width:26px; height:1px; background:var(--gold); opacity:.7;
+  content:""; width:26px; height:1px; background:var(--accent); opacity:.7;
 }
 .section__head h2{
   font-size:clamp(1.85rem,3.4vw,2.9rem); margin-top:12px; letter-spacing:-.02em;
@@ -457,11 +459,11 @@ ul{ margin:0; padding:0; list-style:none; }
   font-size:13.5px; font-weight:800; color:var(--muted);
   transition:color .35s;
 }
-.segmented__btn.is-active{ color:#141005; }
+.segmented__btn.is-active{ color:#fff; }
 .segmented::after{
   content:""; position:absolute; top:5px; bottom:5px; right:5px;
   width:calc(50% - 7px); border-radius:99px;
-  background:linear-gradient(135deg,var(--gold-2),var(--gold));
+  background:linear-gradient(135deg,var(--accent),var(--accent-deep));
   transition:transform .45s var(--ease);
   z-index:0;
 }
@@ -490,8 +492,8 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 .search input::placeholder{ color:var(--muted-2); }
 .search input:focus{
-  outline:none; border-color:rgba(230,179,74,.6);
-  box-shadow:0 0 0 4px rgba(230,179,74,.11); background:rgba(0,0,0,.5);
+  outline:none; border-color:rgba(213,27,38,.6);
+  box-shadow:0 0 0 4px rgba(213,27,38,.11); background:rgba(0,0,0,.5);
 }
 .selectWrap{ position:relative; flex:0 1 175px; }
 .selectWrap select{
@@ -501,7 +503,7 @@ ul{ margin:0; padding:0; list-style:none; }
   color:var(--text); font-family:inherit; font-size:13.5px; font-weight:600;
   cursor:pointer; transition:border-color .3s, box-shadow .3s;
 }
-.selectWrap select:focus{ outline:none; border-color:rgba(230,179,74,.6); box-shadow:0 0 0 4px rgba(230,179,74,.11); }
+.selectWrap select:focus{ outline:none; border-color:rgba(213,27,38,.6); box-shadow:0 0 0 4px rgba(213,27,38,.11); }
 .selectWrap select option{ background:#111116; color:var(--text); }
 .selectWrap__chev{
   position:absolute; left:14px; top:50%; transform:translateY(-50%);
@@ -515,7 +517,7 @@ ul{ margin:0; padding:0; list-style:none; }
 .resultsBar strong, #resultsCount b{ color:var(--text); }
 .resultsBar__hint{
   padding:5px 12px; border-radius:99px; font-size:11.5px; font-weight:700;
-  background:rgba(230,179,74,.09); color:var(--gold); border:1px solid rgba(230,179,74,.22);
+  background:rgba(213,27,38,.09); color:var(--accent); border:1px solid rgba(213,27,38,.22);
 }
 
 /* ============================================================
@@ -539,15 +541,22 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 .card:hover{
   transform:translateY(-8px);
-  border-color:rgba(230,179,74,.42);
-  box-shadow:0 34px 60px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(230,179,74,.14);
+  border-color:rgba(213,27,38,.42);
+  box-shadow:0 34px 60px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(213,27,38,.14);
 }
 .card__media{
   position:relative; aspect-ratio:16/10; overflow:hidden;
   background:radial-gradient(ellipse at 50% 120%,#1b1b22,#0b0b0e 70%);
 }
-.card__media svg{ width:100%; height:100%; transition:transform .8s var(--ease); }
-.card:hover .card__media svg{ transform:scale(1.07); }
+.card__media img{
+  width:100%; height:100%; object-fit:cover; object-position:center;
+  display:block; transition:transform .8s var(--ease);
+}
+.card:hover .card__media img{ transform:scale(1.07); }
+.card__media::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(to bottom,rgba(8,8,10,.5) 0%,rgba(8,8,10,0) 36%,rgba(8,8,10,.55) 100%);
+}
 .card__badges{
   position:absolute; top:12px; right:12px; display:flex; gap:7px; flex-wrap:wrap; z-index:2;
 }
@@ -556,9 +565,9 @@ ul{ margin:0; padding:0; list-style:none; }
   background:rgba(10,10,12,.72); border:1px solid var(--line-2); color:var(--text);
   backdrop-filter:blur(10px);
 }
-.badge--gold{ background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#141005; border-color:transparent; }
-.badge--green{ background:rgba(61,220,151,.16); color:var(--green); border-color:rgba(61,220,151,.34); }
-.badge--blue{ background:rgba(96,140,255,.16); color:#8fb0ff; border-color:rgba(96,140,255,.32); }
+.badge--accent{ background:linear-gradient(135deg,var(--accent),var(--accent-deep)); color:#fff; border-color:transparent; }
+.badge--green{ background:rgba(255,95,104,.18); color:#ff9ba1; border-color:rgba(255,95,104,.38); }
+.badge--blue{ background:rgba(255,255,255,.1); color:#ececef; border-color:rgba(255,255,255,.22); }
 
 .card__fav{
   position:absolute; top:12px; left:12px; z-index:2;
@@ -587,7 +596,7 @@ ul{ margin:0; padding:0; list-style:none; }
   display:grid; justify-items:center; gap:3px; padding:9px 4px; border-radius:11px;
   background:rgba(0,0,0,.3); border:1px solid var(--line);
 }
-.spec svg{ width:15px; height:15px; stroke:var(--gold); fill:none; stroke-width:1.7; }
+.spec svg{ width:15px; height:15px; stroke:var(--accent); fill:none; stroke-width:1.7; }
 .spec b{ font-size:11.5px; font-weight:800; }
 .spec small{ font-size:9.5px; color:var(--muted-2); }
 
@@ -596,7 +605,7 @@ ul{ margin:0; padding:0; list-style:none; }
   padding-top:16px; border-top:1px solid var(--line);
 }
 .price{ display:grid; line-height:1.2; }
-.price b{ font-size:19px; font-weight:900; color:var(--gold-2); letter-spacing:-.02em; }
+.price b{ font-size:19px; font-weight:900; color:var(--accent-2); letter-spacing:-.02em; }
 .price small{ font-size:10.5px; color:var(--muted-2); }
 .price s{ font-size:11px; color:var(--muted-2); }
 
@@ -607,7 +616,7 @@ ul{ margin:0; padding:0; list-style:none; }
   transition:background .3s, transform .3s var(--ease), border-color .3s;
 }
 .iconBtn svg{ width:16px; height:16px; }
-.iconBtn:hover{ background:rgba(255,255,255,.1); transform:translateY(-2px); border-color:rgba(230,179,74,.45); }
+.iconBtn:hover{ background:rgba(255,255,255,.1); transform:translateY(-2px); border-color:rgba(213,27,38,.45); }
 
 /* empty */
 .empty{
@@ -633,15 +642,15 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 .svc::before{
   content:""; position:absolute; inset:0;
-  background:radial-gradient(circle at 100% 0%,rgba(230,179,74,.16),transparent 60%);
+  background:radial-gradient(circle at 100% 0%,rgba(213,27,38,.16),transparent 60%);
   opacity:0; transition:opacity .5s;
 }
-.svc:hover{ transform:translateY(-7px); border-color:rgba(230,179,74,.38); }
+.svc:hover{ transform:translateY(-7px); border-color:rgba(213,27,38,.38); }
 .svc:hover::before{ opacity:1; }
 .svc__icon{
   width:50px; height:50px; border-radius:15px; display:grid; place-items:center; margin-bottom:20px;
-  background:linear-gradient(150deg,rgba(230,179,74,.2),rgba(230,179,74,.03));
-  border:1px solid rgba(230,179,74,.32); color:var(--gold);
+  background:linear-gradient(150deg,rgba(213,27,38,.2),rgba(213,27,38,.03));
+  border:1px solid rgba(213,27,38,.32); color:var(--accent);
   transition:transform .5s var(--ease);
 }
 .svc:hover .svc__icon{ transform:rotate(-7deg) scale(1.06); }
@@ -668,19 +677,19 @@ ul{ margin:0; padding:0; list-style:none; }
   box-shadow:var(--shadow);
   padding:34px 20px;
 }
-.why__scene svg{ width:100%; height:auto; }
+.why__scene img{ width:100%; height:auto; display:block; border-radius:22px; }
 .why__badge{
   position:absolute; bottom:18px; right:18px;
   display:grid; place-items:center; gap:1px;
   padding:12px 18px; border-radius:16px;
-  background:rgba(10,10,12,.75); border:1px solid rgba(230,179,74,.4);
+  background:rgba(10,10,12,.75); border:1px solid rgba(213,27,38,.4);
   backdrop-filter:blur(12px);
 }
-.why__badge b{ font-size:24px; font-weight:900; color:var(--gold-2); line-height:1; }
+.why__badge b{ font-size:24px; font-weight:900; color:var(--accent-2); line-height:1; }
 .why__badge span{ font-size:10.5px; color:var(--muted); }
 .why__ring{
   position:absolute; inset:-16px; border-radius:34px; z-index:-1;
-  border:1px solid rgba(230,179,74,.14);
+  border:1px solid rgba(213,27,38,.14);
   animation:ringPulse 5s ease-in-out infinite;
 }
 @keyframes ringPulse{
@@ -692,7 +701,7 @@ ul{ margin:0; padding:0; list-style:none; }
 .checks li{ display:flex; gap:14px; align-items:flex-start; }
 .checks__tick{
   width:30px; height:30px; border-radius:50%; flex:0 0 auto; display:grid; place-items:center;
-  background:rgba(61,220,151,.13); border:1px solid rgba(61,220,151,.34); color:var(--green);
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); color:var(--text);
 }
 .checks__tick svg{ width:14px; height:14px; }
 .checks strong{ display:block; font-size:14.5px; margin-bottom:2px; }
@@ -714,18 +723,18 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 .voice::before{
   content:"”"; position:absolute; top:-26px; left:14px;
-  font-size:120px; line-height:1; color:rgba(230,179,74,.09); font-weight:900;
+  font-size:120px; line-height:1; color:rgba(213,27,38,.09); font-weight:900;
 }
-.voice:hover{ transform:translateY(-6px); border-color:rgba(230,179,74,.34); }
-.voice__stars{ color:var(--gold); letter-spacing:3px; font-size:13px; margin-bottom:14px; }
+.voice:hover{ transform:translateY(-6px); border-color:rgba(213,27,38,.34); }
+.voice__stars{ color:var(--accent); letter-spacing:3px; font-size:13px; margin-bottom:14px; }
 .voice blockquote{
   margin:0 0 22px; font-size:14px; line-height:1.9; color:#d8d8e0;
 }
 .voice figcaption{ display:flex; align-items:center; gap:11px; }
 .voice__ava{
   width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
-  background:linear-gradient(140deg,rgba(230,179,74,.28),rgba(230,179,74,.05));
-  border:1px solid rgba(230,179,74,.32); color:var(--gold-2); font-weight:900; font-size:15px;
+  background:linear-gradient(140deg,rgba(213,27,38,.28),rgba(213,27,38,.05));
+  border:1px solid rgba(213,27,38,.32); color:var(--accent-2); font-weight:900; font-size:15px;
 }
 .voice figcaption strong{ display:block; font-size:13.5px; }
 .voice figcaption small{ font-size:11px; color:var(--muted-2); }
@@ -740,12 +749,12 @@ ul{ margin:0; padding:0; list-style:none; }
 .contact__list li{ display:flex; gap:14px; align-items:flex-start; }
 .contact__ic{
   width:42px; height:42px; border-radius:13px; flex:0 0 auto; display:grid; place-items:center;
-  background:rgba(255,255,255,.05); border:1px solid var(--line); color:var(--gold);
+  background:rgba(255,255,255,.05); border:1px solid var(--line); color:var(--accent);
 }
 .contact__ic svg{ width:19px; height:19px; }
 .contact__list strong{ display:block; font-size:13.5px; margin-bottom:2px; }
 .contact__list p{ font-size:13px; color:var(--muted); }
-.contact__list a{ color:var(--gold-2); }
+.contact__list a{ color:var(--accent-2); }
 .contact__list a:hover{ text-decoration:underline; }
 
 .contact__form{
@@ -775,8 +784,8 @@ ul{ margin:0; padding:0; list-style:none; }
 .field select option{ background:#111116; }
 .field input::placeholder,.field textarea::placeholder{ color:var(--muted-2); }
 .field input:focus,.field select:focus,.field textarea:focus{
-  outline:none; border-color:rgba(230,179,74,.6);
-  box-shadow:0 0 0 4px rgba(230,179,74,.11); background:rgba(0,0,0,.5);
+  outline:none; border-color:rgba(213,27,38,.6);
+  box-shadow:0 0 0 4px rgba(213,27,38,.11); background:rgba(0,0,0,.5);
 }
 .field.is-error input,.field.is-error textarea{ border-color:#ff6b81; box-shadow:0 0 0 4px rgba(255,107,129,.12); }
 .formNote{ font-size:11px; color:var(--muted-2); text-align:center; line-height:1.7; }
@@ -786,7 +795,7 @@ ul{ margin:0; padding:0; list-style:none; }
    ============================================================ */
 .footer{
   border-top:1px solid var(--line);
-  background:linear-gradient(180deg,transparent,rgba(230,179,74,.035));
+  background:linear-gradient(180deg,transparent,rgba(213,27,38,.035));
   padding-top:64px;
 }
 .footer__inner{
@@ -799,7 +808,7 @@ ul{ margin:0; padding:0; list-style:none; }
 .footer__col{ display:grid; gap:11px; align-content:start; }
 .footer__col h4{ font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
 .footer__col a{ font-size:13px; color:var(--muted-2); transition:color .3s, transform .3s var(--ease); width:fit-content; }
-.footer__col a:hover{ color:var(--gold-2); transform:translateX(-4px); }
+.footer__col a:hover{ color:var(--accent-2); transform:translateX(-4px); }
 .socials{ display:flex; gap:9px; }
 .socials a{
   width:38px; height:38px; border-radius:11px; display:grid; place-items:center;
@@ -807,13 +816,15 @@ ul{ margin:0; padding:0; list-style:none; }
   transition:color .3s, border-color .3s, transform .35s var(--ease), background .3s;
 }
 .socials a svg{ width:17px; height:17px; fill:currentColor; }
-.socials a:hover{ color:var(--gold); border-color:rgba(230,179,74,.45); transform:translateY(-3px); background:rgba(230,179,74,.08); }
+.socials a:hover{ color:var(--accent); border-color:rgba(213,27,38,.45); transform:translateY(-3px); background:rgba(213,27,38,.08); }
 .footer__note{ font-size:11.5px; color:var(--muted-2); margin-top:6px; }
 .footer__bottom{
   display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
   padding:22px 24px 30px; border-top:1px solid var(--line);
   font-size:11.5px; color:var(--muted-2);
 }
+.footer__bottom a{ color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+.footer__bottom a:hover{ color:var(--accent-2); }
 
 /* ============================================================
    MODAL
@@ -847,14 +858,14 @@ ul{ margin:0; padding:0; list-style:none; }
 .modal__close svg{ width:16px; height:16px; }
 
 .mHero{ position:relative; background:radial-gradient(ellipse at 50% 120%,#1e1e27,#0a0a0d 72%); }
-.mHero svg{ width:100%; height:auto; }
+.mHero img{ width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
 .mHero__price{
   position:absolute; bottom:16px; right:20px;
   padding:10px 18px; border-radius:14px;
-  background:rgba(10,10,12,.78); border:1px solid rgba(230,179,74,.42);
+  background:rgba(10,10,12,.78); border:1px solid rgba(213,27,38,.42);
   backdrop-filter:blur(12px);
 }
-.mHero__price b{ display:block; font-size:20px; color:var(--gold-2); line-height:1.2; }
+.mHero__price b{ display:block; font-size:20px; color:var(--accent-2); line-height:1.2; }
 .mHero__price small{ font-size:10.5px; color:var(--muted); }
 
 .mBody{ padding:26px 26px 30px; }
@@ -873,7 +884,7 @@ ul{ margin:0; padding:0; list-style:none; }
 .mCta{ display:flex; gap:10px; flex-wrap:wrap; }
 .mNote{
   margin-top:18px; padding:14px 16px; border-radius:13px; font-size:12px; line-height:1.8;
-  background:rgba(61,220,151,.07); border:1px solid rgba(61,220,151,.22); color:#a8e8ca;
+  background:rgba(213,27,38,.09); border:1px solid rgba(213,27,38,.28); color:#ffc0c4;
 }
 
 /* ============================================================
@@ -883,7 +894,7 @@ ul{ margin:0; padding:0; list-style:none; }
   position:fixed; bottom:26px; left:50%; transform:translate(-50%,120%);
   display:flex; align-items:center; gap:11px;
   padding:13px 20px; border-radius:99px; z-index:1100;
-  background:rgba(16,16,20,.94); border:1px solid rgba(61,220,151,.4);
+  background:rgba(16,16,20,.94); border:1px solid rgba(213,27,38,.45);
   box-shadow:0 22px 50px -22px #000; backdrop-filter:blur(14px);
   font-size:13.5px; font-weight:700;
   transition:transform .55s var(--ease), opacity .4s;
@@ -892,7 +903,7 @@ ul{ margin:0; padding:0; list-style:none; }
 .toast.is-show{ transform:translate(-50%,0); opacity:1; }
 .toast__ic{
   width:24px; height:24px; border-radius:50%; display:grid; place-items:center;
-  background:rgba(61,220,151,.16); color:var(--green); flex:0 0 auto;
+  background:rgba(213,27,38,.18); color:var(--accent-2); flex:0 0 auto;
 }
 .toast__ic svg{ width:13px; height:13px; }
 
@@ -1026,7 +1037,7 @@ ul{ margin:0; padding:0; list-style:none; }
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1z"/></svg>
         <span>0100 000 0000</span>
       </a>
-      <a href="#inventory" class="btn btn--gold btn--sm">استعرض السيارات</a>
+      <a href="#inventory" class="btn btn--accent btn--sm">استعرض السيارات</a>
       <button class="nav__burger" id="burger" aria-label="القائمة" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -1060,7 +1071,7 @@ ul{ margin:0; padding:0; list-style:none; }
       </p>
 
       <div class="hero__cta reveal" data-delay="3">
-        <a href="#inventory" class="btn btn--gold">
+        <a href="#inventory" class="btn btn--accent">
           استعرض المعروضات
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -1193,7 +1204,7 @@ ul{ margin:0; padding:0; list-style:none; }
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       <h3>مفيش نتايج مطابقة</h3>
       <p>جرّب تشيل فلتر أو تدور باسم تاني.</p>
-      <button class="btn btn--gold btn--sm" id="emptyReset">شوف كل السيارات</button>
+      <button class="btn btn--accent btn--sm" id="emptyReset">شوف كل السيارات</button>
     </div>
   </div>
 </section>
@@ -1283,7 +1294,7 @@ ul{ margin:0; padding:0; list-style:none; }
         </li>
       </ul>
 
-      <a href="#contact" class="btn btn--gold reveal" data-delay="5">كلمنا على واتساب</a>
+      <a href="#contact" class="btn btn--accent reveal" data-delay="5">كلمنا على واتساب</a>
     </div>
   </div>
 </section>
@@ -1366,7 +1377,7 @@ ul{ margin:0; padding:0; list-style:none; }
         <label for="cMsg">رسالتك</label>
         <textarea id="cMsg" name="message" rows="4" placeholder="اكتب الموديل أو الميزانية اللي في بالك…"></textarea>
       </div>
-      <button type="submit" class="btn btn--gold btn--block">
+      <button type="submit" class="btn btn--accent btn--block">
         ابعت الطلب
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
@@ -1423,7 +1434,7 @@ ul{ margin:0; padding:0; list-style:none; }
 
   <div class="container footer__bottom">
     <span>© <span id="year">2026</span> معرض الأصيل للسيارات. كل الحقوق محفوظة.</span>
-    <span class="footer__made">صُمّم وطُوّر بعناية</span>
+    <span class="footer__made">صُمّم وطُوّر بعناية · <a href="credits.html">حقوق الصور</a></span>
   </div>
 </footer>
 
@@ -1446,216 +1457,47 @@ ul{ margin:0; padding:0; list-style:none; }
 <script>
 /* ============================================================
    معرض الأصيل للسيارات — app.js
-   Pure vanilla JS: data, SVG car art, filters, modal, motion
+   Pure vanilla JS: car data + photos, filters, modal, motion
    ============================================================ */
 (() => {
   'use strict';
 
   /* ---------------------------------------------------------
-     1. SVG CAR ARTWORK GENERATOR
-     Self-contained vector illustrations so every card renders
-     instantly with zero external image requests.
+     1. CAR PHOTOGRAPHY
+     Real photographs, downloaded into /images/cars and served
+     from this repo. No external host, nothing to hotlink-block.
+     Credits and licences: see README.md.
   --------------------------------------------------------- */
-  let uid = 0;
-  const nextId = () => `g${++uid}`;
-
-  const SHAPES = {
-    سيدان: {
-      body: 'M56 152 L56 138 Q56 127 69 124 L108 115 Q133 87 177 87 L228 87 Q268 87 293 115 L337 125 Q357 129 357 145 L357 152 Q357 161 346 161 L67 161 Q56 161 56 152 Z',
-      windows: 'M124 114 Q144 95 177 95 L199 95 L199 114 Z M209 95 L228 95 Q259 95 278 114 L209 114 Z',
-      roof: 'M177 87 L228 87',
-      wheels: [[106, 161, 27], [301, 161, 27]],
-      light: 'M347 137 L357 141 L357 149 L346 147 Z',
-      tail: 'M56 138 L64 141 L64 149 L56 148 Z',
-      ground: 189
-    },
-    SUV: {
-      body: 'M54 150 L54 126 Q54 116 66 113 L104 106 Q124 74 168 72 L236 72 Q280 72 300 104 L340 114 Q358 118 358 134 L358 148 Q358 158 346 158 L66 158 Q54 158 54 150 Z',
-      windows: 'M120 104 Q136 82 168 81 L198 81 L198 104 Z M208 81 L236 81 Q266 82 284 104 L208 104 Z',
-      roof: 'M168 72 L236 72',
-      wheels: [[106, 158, 30], [302, 158, 30]],
-      light: 'M346 126 L358 130 L358 140 L345 137 Z',
-      tail: 'M54 122 L63 125 L63 136 L54 134 Z',
-      ground: 190
-    },
-    هاتشباك: {
-      body: 'M62 152 L62 136 Q62 126 74 123 L104 115 Q124 88 164 87 L206 87 Q244 87 268 115 L330 126 Q352 130 352 146 L352 152 Q352 161 340 161 L74 161 Q62 161 62 152 Z',
-      windows: 'M118 113 Q134 95 164 95 L184 95 L184 113 Z M194 95 L206 95 Q236 95 254 113 L194 113 Z',
-      roof: 'M164 87 L206 87',
-      wheels: [[104, 161, 26], [296, 161, 26]],
-      light: 'M340 138 L352 142 L352 150 L339 148 Z',
-      tail: 'M62 134 L70 137 L70 147 L62 146 Z',
-      ground: 189
-    },
-    كوبيه: {
-      body: 'M48 154 L48 141 Q48 131 62 128 L104 121 Q128 92 172 90 L222 90 Q266 92 296 122 L344 132 Q362 136 362 150 L362 154 Q362 163 350 163 L60 163 Q48 163 48 154 Z',
-      windows: 'M124 120 Q146 99 172 98 L196 98 L196 120 Z M206 98 L222 98 Q254 99 276 120 L206 120 Z',
-      roof: 'M172 90 L222 90',
-      wheels: [[102, 163, 25], [306, 163, 25]],
-      light: 'M352 142 L362 146 L362 154 L350 151 Z',
-      tail: 'M48 138 L56 141 L56 150 L48 150 Z',
-      ground: 190
-    },
-    'بيك أب': {
-      body: 'M54 150 L54 124 Q54 114 66 111 L102 104 Q120 74 162 73 L214 73 Q244 73 258 100 L258 108 L342 116 Q358 119 358 134 L358 148 Q358 158 346 158 L66 158 Q54 158 54 150 Z',
-      windows: 'M116 102 Q132 82 162 81 L188 81 L188 102 Z M198 81 L214 81 Q234 82 244 102 L198 102 Z',
-      roof: 'M162 73 L214 73',
-      wheels: [[104, 158, 29], [300, 158, 29]],
-      light: 'M346 126 L358 130 L358 140 L345 137 Z',
-      tail: 'M54 120 L63 123 L63 134 L54 132 Z',
-      ground: 190
-    }
-  };
-
-  function carSVG(opts = {}) {
-    const {
-      color = '#c9ccd4',
-      type = 'سيدان',
-      accent = '#e6b34a',
-      big = false
-    } = opts;
-
-    const paint = ensureContrast(color);
-    const s = SHAPES[type] || SHAPES['سيدان'];
-    const g = nextId();
-    const bodyId = `bd-${g}`;
-    const glassId = `gl-${g}`;
-    const rimId = `rm-${g}`;
-    const glowId = `gw-${g}`;
-
-    const wheels = s.wheels.map(([cx, cy, r]) => `
-      <g>
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b0b0d"/>
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/>
-        <circle cx="${cx}" cy="${cy}" r="${r * 0.58}" fill="url(#${rimId})"/>
-        <circle cx="${cx}" cy="${cy}" r="${r * 0.58}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/>
-        ${Array.from({ length: 6 }).map((_, i) => {
-          const a = (i * Math.PI) / 3;
-          const x1 = cx + Math.cos(a) * r * 0.16, y1 = cy + Math.sin(a) * r * 0.16;
-          const x2 = cx + Math.cos(a) * r * 0.52, y2 = cy + Math.sin(a) * r * 0.52;
-          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(0,0,0,.38)" stroke-width="1.6" stroke-linecap="round"/>`;
-        }).join('')}
-        <circle cx="${cx}" cy="${cy}" r="${r * 0.14}" fill="#1b1b20"/>
-      </g>`).join('');
-
-    return `
-<svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="سيارة">
-  <defs>
-    <linearGradient id="${bodyId}" x1="0" y1="0" x2="0.25" y2="1">
-      <stop offset="0%" stop-color="${lighten(paint, 34)}"/>
-      <stop offset="42%" stop-color="${paint}"/>
-      <stop offset="100%" stop-color="${darken(paint, 42)}"/>
-    </linearGradient>
-    <linearGradient id="${glassId}" x1="0" y1="0" x2="0.4" y2="1">
-      <stop offset="0%" stop-color="#9fb6d6" stop-opacity=".55"/>
-      <stop offset="55%" stop-color="#2a3648" stop-opacity=".9"/>
-      <stop offset="100%" stop-color="#10161f"/>
-    </linearGradient>
-    <radialGradient id="${rimId}" cx="0.5" cy="0.45" r="0.6">
-      <stop offset="0%" stop-color="#e8e9ee"/>
-      <stop offset="55%" stop-color="#a9adb8"/>
-      <stop offset="100%" stop-color="#5c606b"/>
-    </radialGradient>
-    <radialGradient id="${glowId}" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="${accent}" stop-opacity=".30"/>
-      <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-
-  <!-- ambient glow -->
-  <ellipse cx="210" cy="150" rx="190" ry="86" fill="url(#${glowId})"/>
-
-  <!-- ground shadow -->
-  <ellipse cx="208" cy="${s.ground + 4}" rx="146" ry="11" fill="#000" opacity=".55"/>
-
-  <!-- body -->
-  <path d="${s.body}" fill="url(#${bodyId})"/>
-  <path d="${s.body}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.4"/>
-
-  <!-- windows -->
-  <g fill="url(#${glassId})" stroke="rgba(255,255,255,.16)" stroke-width="1">
-    ${s.windows.split(' M').map((p, i) => `<path d="${i ? 'M' + p : p}"/>`).join('')}
-  </g>
-
-  <!-- roof highlight -->
-  <path d="${s.roof}" stroke="rgba(255,255,255,.4)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-
-  <!-- body crease -->
-  <path d="M86 ${s.ground - 22} L330 ${s.ground - 26}" stroke="rgba(255,255,255,.13)" stroke-width="1.4" stroke-linecap="round"/>
-
-  <!-- lights -->
-  <path d="${s.light}" fill="#fff8e2"/>
-  <path d="${s.light}" fill="${accent}" opacity=".35"/>
-  <path d="${s.tail}" fill="#ff4d5e"/>
-
-  <!-- door line + handle -->
-  <path d="M200 ${s.ground - 52} L200 ${s.ground - 8}" stroke="rgba(0,0,0,.30)" stroke-width="1.4"/>
-  <rect x="176" y="${s.ground - 44}" width="15" height="3.4" rx="1.7" fill="rgba(255,255,255,.34)"/>
-  <rect x="212" y="${s.ground - 44}" width="15" height="3.4" rx="1.7" fill="rgba(255,255,255,.34)"/>
-
-  <!-- mirror -->
-  <path d="M198 ${s.ground - 66} l-14 -5 l1 7 l13 2 z" fill="${darken(paint, 40)}"/>
-
-  ${wheels}
-
-  <!-- gloss sweep -->
-  <path d="${s.body}" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="14" opacity=".35"/>
-</svg>`;
-  }
-
-  /* small colour helpers */
-  function parseColor(c) {
-    if (c.startsWith('rgb')) return c.match(/\d+/g).map(Number).slice(0, 3);
-    const h = c.replace('#', '');
-    const n = h.length === 3 ? h.split('').map(x => x + x).join('') : h;
-    return [parseInt(n.slice(0, 2), 16), parseInt(n.slice(2, 4), 16), parseInt(n.slice(4, 6), 16)];
-  }
-  function lighten(c, amt) {
-    const [r, g, b] = parseColor(c);
-    return `rgb(${Math.min(255, r + amt)},${Math.min(255, g + amt)},${Math.min(255, b + amt)})`;
-  }
-  function darken(c, amt) {
-    const [r, g, b] = parseColor(c);
-    return `rgb(${Math.max(0, r - amt)},${Math.max(0, g - amt)},${Math.max(0, b - amt)})`;
-  }
-  /* keep near-black paint readable against the dark stage */
-  function ensureContrast(c) {
-    const [r, g, b] = parseColor(c);
-    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    if (lum >= 64) return c;
-    const k = ((64 - lum) / 64) * 0.62;
-    const mix = v => Math.round(v + (152 - v) * k);
-    return `rgb(${mix(r)},${mix(g)},${mix(b)})`;
-  }
+  const photoAlt = car => `${car.name} موديل ${car.year} — ${car.trim}`;
 
   /* ---------------------------------------------------------
      2. INVENTORY DATA
   --------------------------------------------------------- */
   const CARS = [
     /* ---------- للبيع ---------- */
-    { id: 's1', mode: 'sale', brand: 'مرسيدس', name: 'مرسيدس C200', trim: 'AMG Line · فل أوبشن', type: 'سيدان', year: 2024, km: '12,000', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1850000, old: 1920000, color: '#c9ccd4', badge: 'وارد الخليج', tag: 'gold', feat: ['فتحة سقف بانوراما', 'كاميرا 360', 'مقاعد جلد طبيعي', 'نظام صوت Burmester', 'حساسات ركن أمامية وخلفية', 'ضمان سنة'] },
-    { id: 's2', mode: 'sale', brand: 'بي إم دبليو', name: 'بي إم دبليو 320i', trim: 'Sport Line', type: 'سيدان', year: 2023, km: '28,500', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1650000, color: '#2f5ea8', badge: 'فحص كامل', tag: 'green', feat: ['شاشة 10.25 بوصة', 'مقاعد رياضية', 'إضاءة LED محيطية', 'Apple CarPlay', 'عجلات 18 بوصة'] },
-    { id: 's3', mode: 'sale', brand: 'تويوتا', name: 'تويوتا كورولا', trim: 'Elite · 1.6', type: 'سيدان', year: 2024, km: '9,800', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1150000, color: '#f0f1f4', badge: 'زيرو كيلو', tag: 'blue', feat: ['حساسات خلفية', 'شاشة وسائط', 'كاميرا خلفية', 'مثبت سرعة', 'مفتاح ذكي'] },
-    { id: 's4', mode: 'sale', brand: 'هيونداي', name: 'هيونداي توسان', trim: 'Smart Plus', type: 'SUV', year: 2024, km: '15,200', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1480000, color: '#3f6f5a', badge: 'الأكثر طلبًا', tag: 'gold', feat: ['فتحة سقف', 'مقاعد مدفأة', 'شاشة 10 بوصة', 'كاميرا خلفية', 'حساسات ركن'] },
-    { id: 's5', mode: 'sale', brand: 'كيا', name: 'كيا سبورتاج', trim: 'GT Line', type: 'SUV', year: 2023, km: '34,100', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1390000, old: 1450000, color: '#8a1f2c', badge: 'سعر مخفض', tag: 'blue', feat: ['فتحة سقف بانوراما', 'شاشة 12.3 بوصة', 'مقاعد جلد', 'نظام صوت JBL', 'حساسات 360'] },
-    { id: 's6', mode: 'sale', brand: 'نيسان', name: 'نيسان صني', trim: 'Super Saloon', type: 'سيدان', year: 2023, km: '42,000', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 620000, color: '#b9bcc4', badge: 'مناسب للبداية', tag: 'green', feat: ['تكييف قوي', 'كاميرا خلفية', 'حساسات ركن', 'بلوتوث', 'مرايا كهرباء'] },
-    { id: 's7', mode: 'sale', brand: 'شيفروليه', name: 'شيفروليه كابتيفا', trim: 'LT · 7 راكب', type: 'SUV', year: 2022, km: '51,300', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 7, price: 1050000, color: '#3b4a5c', badge: 'عائلية', tag: 'blue', feat: ['7 مقاعد', 'تكييف خلفي', 'كاميرا خلفية', 'شاشة لمس', 'حساسات'] },
-    { id: 's8', mode: 'sale', brand: 'أودي', name: 'أودي A5', trim: 'S Line · كوبيه', type: 'كوبيه', year: 2023, km: '18,700', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 4, price: 2400000, color: '#16181d', badge: 'نسخة نادرة', tag: 'gold', feat: ['محرك 252 حصان', 'Quattro دفع رباعي', 'مقاعد رياضية', 'نظام صوت Bang & Olufsen', 'فتحة سقف'] },
-    { id: 's9', mode: 'sale', brand: 'لاند روفر', name: 'لاند روفر ديسكفري', trim: 'HSE', type: 'SUV', year: 2022, km: '63,400', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 7, price: 3100000, color: '#e8e6e1', badge: 'فحص كامل', tag: 'green', feat: ['تعليق هوائي', '7 مقاعد', 'فتحة سقف', 'نظام صوت Meridian', 'كاميرا 360'] },
-    { id: 's10', mode: 'sale', brand: 'فيات', name: 'فيات تيبو', trim: '1.4 T-Jet', type: 'سيدان', year: 2023, km: '26,900', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 690000, color: '#c02636', badge: 'أقساط متاحة', tag: 'blue', feat: ['محرك تيربو', 'شاشة 7 بوصة', 'حساسات خلفية', 'تكييف تاتش', 'مثبت سرعة'] },
-    { id: 's11', mode: 'sale', brand: 'ميتسوبيشي', name: 'ميتسوبيشي L200', trim: 'دوبل كابينة', type: 'بيك أب', year: 2023, km: '38,600', gear: 'يدوي', fuel: 'ديزل', seats: 5, price: 980000, color: '#5a6470', badge: 'شغل شاق', tag: 'green', feat: ['دفع رباعي', 'صندوق 1.5 طن', 'كابينة مزدوجة', 'تعليق مقوى', 'هيكل حماية'] },
-    { id: 's12', mode: 'sale', brand: 'فولكس فاجن', name: 'جولف GTI', trim: '2.0 TSI', type: 'هاتشباك', year: 2022, km: '31,200', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1250000, color: '#d94a1e', badge: 'رياضية', tag: 'gold', feat: ['محرك 245 حصان', 'فتيس DSG', 'مقاعد GTI', 'نظام صوت Dynaudio', 'جنوط 18'] },
-    { id: 's13', mode: 'sale', brand: 'تسلا', name: 'تسلا موديل 3', trim: 'Long Range', type: 'سيدان', year: 2024, km: '7,400', gear: 'أوتوماتيك', fuel: 'كهرباء', seats: 5, price: 2150000, color: '#7a8a9a', badge: 'كهربائية', tag: 'blue', feat: ['مدى 620 كم', 'Autopilot', 'شحن سريع', 'سقف زجاجي بانورامي', 'شاشة 15 بوصة'] },
+    { id: 's1', photo: 'images/cars/s1.jpg', mode: 'sale', brand: 'مرسيدس', name: 'مرسيدس C200', trim: 'AMG Line · فل أوبشن', type: 'سيدان', year: 2024, km: '12,000', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1850000, old: 1920000, color: '#c9ccd4', badge: 'وارد الخليج', tag: 'accent', feat: ['فتحة سقف بانوراما', 'كاميرا 360', 'مقاعد جلد طبيعي', 'نظام صوت Burmester', 'حساسات ركن أمامية وخلفية', 'ضمان سنة'] },
+    { id: 's2', photo: 'images/cars/s2.jpg', mode: 'sale', brand: 'بي إم دبليو', name: 'بي إم دبليو 320i', trim: 'Sport Line', type: 'سيدان', year: 2023, km: '28,500', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1650000, color: '#2f5ea8', badge: 'فحص كامل', tag: 'green', feat: ['شاشة 10.25 بوصة', 'مقاعد رياضية', 'إضاءة LED محيطية', 'Apple CarPlay', 'عجلات 18 بوصة'] },
+    { id: 's3', photo: 'images/cars/s3.jpg', mode: 'sale', brand: 'تويوتا', name: 'تويوتا كورولا', trim: 'Elite · 1.6', type: 'سيدان', year: 2024, km: '9,800', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1150000, color: '#f0f1f4', badge: 'زيرو كيلو', tag: 'blue', feat: ['حساسات خلفية', 'شاشة وسائط', 'كاميرا خلفية', 'مثبت سرعة', 'مفتاح ذكي'] },
+    { id: 's4', photo: 'images/cars/s4.jpg', mode: 'sale', brand: 'هيونداي', name: 'هيونداي توسان', trim: 'Smart Plus', type: 'SUV', year: 2024, km: '15,200', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1480000, color: '#3f6f5a', badge: 'الأكثر طلبًا', tag: 'accent', feat: ['فتحة سقف', 'مقاعد مدفأة', 'شاشة 10 بوصة', 'كاميرا خلفية', 'حساسات ركن'] },
+    { id: 's5', photo: 'images/cars/s5.jpg', mode: 'sale', brand: 'كيا', name: 'كيا سبورتاج', trim: 'GT Line', type: 'SUV', year: 2023, km: '34,100', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1390000, old: 1450000, color: '#8a1f2c', badge: 'سعر مخفض', tag: 'blue', feat: ['فتحة سقف بانوراما', 'شاشة 12.3 بوصة', 'مقاعد جلد', 'نظام صوت JBL', 'حساسات 360'] },
+    { id: 's6', photo: 'images/cars/s6.jpg', mode: 'sale', brand: 'نيسان', name: 'نيسان صني', trim: 'Super Saloon', type: 'سيدان', year: 2023, km: '42,000', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 620000, color: '#b9bcc4', badge: 'مناسب للبداية', tag: 'green', feat: ['تكييف قوي', 'كاميرا خلفية', 'حساسات ركن', 'بلوتوث', 'مرايا كهرباء'] },
+    { id: 's7', photo: 'images/cars/s7.jpg', mode: 'sale', brand: 'شيفروليه', name: 'شيفروليه كابتيفا', trim: 'LT · 7 راكب', type: 'SUV', year: 2022, km: '51,300', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 7, price: 1050000, color: '#3b4a5c', badge: 'عائلية', tag: 'blue', feat: ['7 مقاعد', 'تكييف خلفي', 'كاميرا خلفية', 'شاشة لمس', 'حساسات'] },
+    { id: 's8', photo: 'images/cars/s8.jpg', mode: 'sale', brand: 'أودي', name: 'أودي A5', trim: 'S Line · كوبيه', type: 'كوبيه', year: 2023, km: '18,700', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 4, price: 2400000, color: '#16181d', badge: 'نسخة نادرة', tag: 'accent', feat: ['محرك 252 حصان', 'Quattro دفع رباعي', 'مقاعد رياضية', 'نظام صوت Bang & Olufsen', 'فتحة سقف'] },
+    { id: 's9', photo: 'images/cars/s9.jpg', mode: 'sale', brand: 'لاند روفر', name: 'لاند روفر ديسكفري', trim: 'HSE', type: 'SUV', year: 2022, km: '63,400', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 7, price: 3100000, color: '#e8e6e1', badge: 'فحص كامل', tag: 'green', feat: ['تعليق هوائي', '7 مقاعد', 'فتحة سقف', 'نظام صوت Meridian', 'كاميرا 360'] },
+    { id: 's10', photo: 'images/cars/s10.jpg', mode: 'sale', brand: 'فيات', name: 'فيات تيبو', trim: '1.4 T-Jet', type: 'سيدان', year: 2023, km: '26,900', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 690000, color: '#c02636', badge: 'أقساط متاحة', tag: 'blue', feat: ['محرك تيربو', 'شاشة 7 بوصة', 'حساسات خلفية', 'تكييف تاتش', 'مثبت سرعة'] },
+    { id: 's11', photo: 'images/cars/s11.jpg', mode: 'sale', brand: 'ميتسوبيشي', name: 'ميتسوبيشي L200', trim: 'دوبل كابينة', type: 'بيك أب', year: 2023, km: '38,600', gear: 'يدوي', fuel: 'ديزل', seats: 5, price: 980000, color: '#5a6470', badge: 'شغل شاق', tag: 'green', feat: ['دفع رباعي', 'صندوق 1.5 طن', 'كابينة مزدوجة', 'تعليق مقوى', 'هيكل حماية'] },
+    { id: 's12', photo: 'images/cars/s12.jpg', mode: 'sale', brand: 'فولكس فاجن', name: 'جولف GTI', trim: '2.0 TSI', type: 'هاتشباك', year: 2022, km: '31,200', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1250000, color: '#d94a1e', badge: 'رياضية', tag: 'accent', feat: ['محرك 245 حصان', 'فتيس DSG', 'مقاعد GTI', 'نظام صوت Dynaudio', 'جنوط 18'] },
+    { id: 's13', photo: 'images/cars/s13.jpg', mode: 'sale', brand: 'تسلا', name: 'تسلا موديل 3', trim: 'Long Range', type: 'سيدان', year: 2024, km: '7,400', gear: 'أوتوماتيك', fuel: 'كهرباء', seats: 5, price: 2150000, color: '#7a8a9a', badge: 'كهربائية', tag: 'blue', feat: ['مدى 620 كم', 'Autopilot', 'شحن سريع', 'سقف زجاجي بانورامي', 'شاشة 15 بوصة'] },
 
     /* ---------- للإيجار ---------- */
-    { id: 'r1', mode: 'rent', brand: 'تويوتا', name: 'تويوتا ياريس', trim: 'اقتصادية · يومي', type: 'هاتشباك', year: 2024, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1200, color: '#dfe2e8', badge: 'الأكثر إيجارًا', tag: 'gold', feat: ['تكييف', 'بلوتوث', 'حساسات ركن', 'تأمين شامل', 'توصيل مجاني داخل القاهرة'] },
-    { id: 'r2', mode: 'rent', brand: 'هيونداي', name: 'هيونداي إلنترا', trim: 'عائلية · يومي', type: 'سيدان', year: 2023, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1600, color: '#3c5a8f', badge: 'متاحة الآن', tag: 'green', feat: ['كاميرا خلفية', 'شاشة لمس', 'تأمين شامل', 'كرسي أطفال متاح', 'توصيل المطار'] },
-    { id: 'r3', mode: 'rent', brand: 'كيا', name: 'كيا سيراتو', trim: 'سيدان · يومي', type: 'سيدان', year: 2024, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1500, color: '#9aa3ad', badge: 'جديدة', tag: 'blue', feat: ['CarPlay', 'حساسات 360', 'تأمين شامل', 'صيانة دورية', 'استبدال فوري'] },
-    { id: 'r4', mode: 'rent', brand: 'بي إم دبليو', name: 'بي إم دبليو 520i', trim: 'فخمة · يومي', type: 'سيدان', year: 2023, km: '200 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 4500, color: '#1a1c22', badge: 'VIP', tag: 'gold', feat: ['سائق اختياري', 'مقاعد جلد', 'فتحة سقف', 'تأمين شامل', 'توصيل لأي مكان'] },
-    { id: 'r5', mode: 'rent', brand: 'مرسيدس', name: 'مرسيدس V-Class', trim: 'فان · عائلي', type: 'SUV', year: 2023, km: '300 كم/يوم', gear: 'أوتوماتيك', fuel: 'ديزل', seats: 8, price: 6000, color: '#2b2f36', badge: '8 مقاعد', tag: 'blue', feat: ['8 مقاعد جلد', 'شاشات خلفية', 'سائق اختياري', 'تكييف منفصل', 'مساحة أمتعة كبيرة'] },
-    { id: 'r6', mode: 'rent', brand: 'لاند روفر', name: 'رينج روفر إيفوك', trim: 'SUV · يومي', type: 'SUV', year: 2022, km: '200 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 5500, color: '#e6e4df', badge: 'فخمة', tag: 'gold', feat: ['دفع رباعي', 'فتحة سقف', 'نظام صوت Meridian', 'تأمين شامل', 'توصيل مجاني'] },
-    { id: 'r7', mode: 'rent', brand: 'شيفروليه', name: 'شيفروليه أوبترا', trim: 'اقتصادية · يومي', type: 'سيدان', year: 2023, km: '300 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1300, color: '#6d7a86', badge: 'أفضل سعر', tag: 'green', feat: ['تكييف', 'كاميرا خلفية', 'تأمين شامل', 'بنزين ممتلئ', 'بدون مقدم'] },
-    { id: 'r8', mode: 'rent', brand: 'نيسان', name: 'نيسان X-Trail', trim: 'SUV · أسبوعي', type: 'SUV', year: 2023, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 7, price: 2800, color: '#41504a', badge: '7 مقاعد', tag: 'blue', feat: ['7 مقاعد', 'دفع رباعي', 'كاميرا 360', 'تأمين شامل', 'توصيل الساحل'] }
+    { id: 'r1', photo: 'images/cars/r1.jpg', mode: 'rent', brand: 'تويوتا', name: 'تويوتا ياريس', trim: 'اقتصادية · يومي', type: 'هاتشباك', year: 2024, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1200, color: '#dfe2e8', badge: 'الأكثر إيجارًا', tag: 'accent', feat: ['تكييف', 'بلوتوث', 'حساسات ركن', 'تأمين شامل', 'توصيل مجاني داخل القاهرة'] },
+    { id: 'r2', photo: 'images/cars/r2.jpg', mode: 'rent', brand: 'هيونداي', name: 'هيونداي إلنترا', trim: 'عائلية · يومي', type: 'سيدان', year: 2023, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1600, color: '#3c5a8f', badge: 'متاحة الآن', tag: 'green', feat: ['كاميرا خلفية', 'شاشة لمس', 'تأمين شامل', 'كرسي أطفال متاح', 'توصيل المطار'] },
+    { id: 'r3', photo: 'images/cars/r3.jpg', mode: 'rent', brand: 'كيا', name: 'كيا سيراتو', trim: 'سيدان · يومي', type: 'سيدان', year: 2024, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1500, color: '#9aa3ad', badge: 'جديدة', tag: 'blue', feat: ['CarPlay', 'حساسات 360', 'تأمين شامل', 'صيانة دورية', 'استبدال فوري'] },
+    { id: 'r4', photo: 'images/cars/r4.jpg', mode: 'rent', brand: 'بي إم دبليو', name: 'بي إم دبليو 520i', trim: 'فخمة · يومي', type: 'سيدان', year: 2023, km: '200 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 4500, color: '#1a1c22', badge: 'VIP', tag: 'accent', feat: ['سائق اختياري', 'مقاعد جلد', 'فتحة سقف', 'تأمين شامل', 'توصيل لأي مكان'] },
+    { id: 'r5', photo: 'images/cars/r5.jpg', mode: 'rent', brand: 'مرسيدس', name: 'مرسيدس V-Class', trim: 'فان · عائلي', type: 'SUV', year: 2023, km: '300 كم/يوم', gear: 'أوتوماتيك', fuel: 'ديزل', seats: 8, price: 6000, color: '#2b2f36', badge: '8 مقاعد', tag: 'blue', feat: ['8 مقاعد جلد', 'شاشات خلفية', 'سائق اختياري', 'تكييف منفصل', 'مساحة أمتعة كبيرة'] },
+    { id: 'r6', photo: 'images/cars/r6.jpg', mode: 'rent', brand: 'لاند روفر', name: 'رينج روفر إيفوك', trim: 'SUV · يومي', type: 'SUV', year: 2022, km: '200 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 5500, color: '#e6e4df', badge: 'فخمة', tag: 'accent', feat: ['دفع رباعي', 'فتحة سقف', 'نظام صوت Meridian', 'تأمين شامل', 'توصيل مجاني'] },
+    { id: 'r7', photo: 'images/cars/r7.jpg', mode: 'rent', brand: 'شيفروليه', name: 'شيفروليه أوبترا', trim: 'اقتصادية · يومي', type: 'سيدان', year: 2023, km: '300 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1300, color: '#6d7a86', badge: 'أفضل سعر', tag: 'green', feat: ['تكييف', 'كاميرا خلفية', 'تأمين شامل', 'بنزين ممتلئ', 'بدون مقدم'] },
+    { id: 'r8', photo: 'images/cars/r8.jpg', mode: 'rent', brand: 'نيسان', name: 'نيسان X-Trail', trim: 'SUV · أسبوعي', type: 'SUV', year: 2023, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 7, price: 2800, color: '#41504a', badge: '7 مقاعد', tag: 'blue', feat: ['7 مقاعد', 'دفع رباعي', 'كاميرا 360', 'تأمين شامل', 'توصيل الساحل'] }
   ];
 
   const BRANDS = ['مرسيدس', 'بي إم دبليو', 'أودي', 'تويوتا', 'هيونداي', 'كيا', 'نيسان', 'شيفروليه', 'لاند روفر', 'فيات', 'ميتسوبيشي', 'فولكس فاجن', 'تسلا'];
@@ -1721,13 +1563,14 @@ ul{ margin:0; padding:0; list-style:none; }
     <article class="card" data-id="${car.id}" style="animation-delay:${Math.min(i * 55, 420)}ms">
       <div class="card__media">
         <div class="card__badges">
-          <span class="badge badge--${car.tag || 'gold'}">${car.badge || 'متاحة'}</span>
+          <span class="badge badge--${car.tag || 'accent'}">${car.badge || 'متاحة'}</span>
           <span class="badge">${car.year}</span>
         </div>
         <button class="card__fav ${isFav ? 'is-on' : ''}" data-fav="${car.id}" aria-label="أضف للمفضلة">
           <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.4A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 7 3.6C19 15.4 12 20 12 20z"/></svg>
         </button>
-        ${carSVG({ color: car.color, type: car.type })}
+        <img class="card__img" src="${car.photo}" alt="${photoAlt(car)}"
+             width="1200" height="750" loading="${i < 3 ? 'eager' : 'lazy'}" />
       </div>
 
       <div class="card__body">
@@ -1751,7 +1594,7 @@ ul{ margin:0; padding:0; list-style:none; }
             <button class="iconBtn" data-open="${car.id}" aria-label="التفاصيل" title="التفاصيل">
               <svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
             </button>
-            <button class="iconBtn" data-book="${car.id}" aria-label="${car.mode === 'rent' ? 'احجز' : 'احجز تجربة'}" title="${car.mode === 'rent' ? 'احجز العربية' : 'احجز تجربة قيادة'}" style="background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#141005;border-color:transparent">
+            <button class="iconBtn" data-book="${car.id}" aria-label="${car.mode === 'rent' ? 'احجز' : 'احجز تجربة'}" title="${car.mode === 'rent' ? 'احجز العربية' : 'احجز تجربة قيادة'}" style="background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;border-color:transparent">
               <svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
@@ -1855,7 +1698,8 @@ ul{ margin:0; padding:0; list-style:none; }
 
     modalBody.innerHTML = `
       <div class="mHero">
-        ${carSVG({ color: car.color, type: car.type, big: true })}
+        <img class="mHero__img" src="${car.photo}" alt="${photoAlt(car)}"
+             width="1200" height="750" />
         <div class="mHero__price">${priceBlock}</div>
       </div>
       <div class="mBody">
@@ -1877,7 +1721,7 @@ ul{ margin:0; padding:0; list-style:none; }
         </div>
 
         <div class="mCta">
-          <button class="btn btn--gold" data-book="${car.id}">
+          <button class="btn btn--accent" data-book="${car.id}">
             ${car.mode === 'rent' ? 'احجز العربية' : 'احجز تجربة قيادة'}
             <svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
@@ -1979,10 +1823,14 @@ ul{ margin:0; padding:0; list-style:none; }
   }
 
   /* ---------------------------------------------------------
-     11. HERO + SCENE ART
+     11. HERO + WHY-US PHOTO
   --------------------------------------------------------- */
-  $('#heroCar').innerHTML = carSVG({ color: '#c9ccd4', type: 'سيدان', big: true });
-  $('#whyScene').innerHTML = carSVG({ color: '#2f5ea8', type: 'SUV', big: true });
+  const heroCar = CARS.find(c => c.id === 's1');
+  const whyCar = CARS.find(c => c.id === 's4');
+  $('#heroCar').innerHTML =
+    `<img src="${heroCar.photo}" alt="${photoAlt(heroCar)}" width="1200" height="750" />`;
+  $('#whyScene').innerHTML =
+    `<img src="${whyCar.photo}" alt="${photoAlt(whyCar)}" width="1200" height="750" loading="lazy" />`;
 
   /* marquee brands */
   const mRow = BRANDS.map(b => `<span>${b}</span>`).join('');
