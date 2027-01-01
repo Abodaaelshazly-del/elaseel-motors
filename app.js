@@ -1,215 +1,46 @@
 /* ============================================================
    معرض الأصيل للسيارات — app.js
-   Pure vanilla JS: data, SVG car art, filters, modal, motion
+   Pure vanilla JS: car data + photos, filters, modal, motion
    ============================================================ */
 (() => {
   'use strict';
 
   /* ---------------------------------------------------------
-     1. SVG CAR ARTWORK GENERATOR
-     Self-contained vector illustrations so every card renders
-     instantly with zero external image requests.
+     1. CAR PHOTOGRAPHY
+     Real photographs, downloaded into /images/cars and served
+     from this repo. No external host, nothing to hotlink-block.
+     Credits and licences: see README.md.
   --------------------------------------------------------- */
-  let uid = 0;
-  const nextId = () => `g${++uid}`;
-
-  const SHAPES = {
-    سيدان: {
-      body: 'M56 152 L56 138 Q56 127 69 124 L108 115 Q133 87 177 87 L228 87 Q268 87 293 115 L337 125 Q357 129 357 145 L357 152 Q357 161 346 161 L67 161 Q56 161 56 152 Z',
-      windows: 'M124 114 Q144 95 177 95 L199 95 L199 114 Z M209 95 L228 95 Q259 95 278 114 L209 114 Z',
-      roof: 'M177 87 L228 87',
-      wheels: [[106, 161, 27], [301, 161, 27]],
-      light: 'M347 137 L357 141 L357 149 L346 147 Z',
-      tail: 'M56 138 L64 141 L64 149 L56 148 Z',
-      ground: 189
-    },
-    SUV: {
-      body: 'M54 150 L54 126 Q54 116 66 113 L104 106 Q124 74 168 72 L236 72 Q280 72 300 104 L340 114 Q358 118 358 134 L358 148 Q358 158 346 158 L66 158 Q54 158 54 150 Z',
-      windows: 'M120 104 Q136 82 168 81 L198 81 L198 104 Z M208 81 L236 81 Q266 82 284 104 L208 104 Z',
-      roof: 'M168 72 L236 72',
-      wheels: [[106, 158, 30], [302, 158, 30]],
-      light: 'M346 126 L358 130 L358 140 L345 137 Z',
-      tail: 'M54 122 L63 125 L63 136 L54 134 Z',
-      ground: 190
-    },
-    هاتشباك: {
-      body: 'M62 152 L62 136 Q62 126 74 123 L104 115 Q124 88 164 87 L206 87 Q244 87 268 115 L330 126 Q352 130 352 146 L352 152 Q352 161 340 161 L74 161 Q62 161 62 152 Z',
-      windows: 'M118 113 Q134 95 164 95 L184 95 L184 113 Z M194 95 L206 95 Q236 95 254 113 L194 113 Z',
-      roof: 'M164 87 L206 87',
-      wheels: [[104, 161, 26], [296, 161, 26]],
-      light: 'M340 138 L352 142 L352 150 L339 148 Z',
-      tail: 'M62 134 L70 137 L70 147 L62 146 Z',
-      ground: 189
-    },
-    كوبيه: {
-      body: 'M48 154 L48 141 Q48 131 62 128 L104 121 Q128 92 172 90 L222 90 Q266 92 296 122 L344 132 Q362 136 362 150 L362 154 Q362 163 350 163 L60 163 Q48 163 48 154 Z',
-      windows: 'M124 120 Q146 99 172 98 L196 98 L196 120 Z M206 98 L222 98 Q254 99 276 120 L206 120 Z',
-      roof: 'M172 90 L222 90',
-      wheels: [[102, 163, 25], [306, 163, 25]],
-      light: 'M352 142 L362 146 L362 154 L350 151 Z',
-      tail: 'M48 138 L56 141 L56 150 L48 150 Z',
-      ground: 190
-    },
-    'بيك أب': {
-      body: 'M54 150 L54 124 Q54 114 66 111 L102 104 Q120 74 162 73 L214 73 Q244 73 258 100 L258 108 L342 116 Q358 119 358 134 L358 148 Q358 158 346 158 L66 158 Q54 158 54 150 Z',
-      windows: 'M116 102 Q132 82 162 81 L188 81 L188 102 Z M198 81 L214 81 Q234 82 244 102 L198 102 Z',
-      roof: 'M162 73 L214 73',
-      wheels: [[104, 158, 29], [300, 158, 29]],
-      light: 'M346 126 L358 130 L358 140 L345 137 Z',
-      tail: 'M54 120 L63 123 L63 134 L54 132 Z',
-      ground: 190
-    }
-  };
-
-  function carSVG(opts = {}) {
-    const {
-      color = '#c9ccd4',
-      type = 'سيدان',
-      accent = '#e6b34a',
-      big = false
-    } = opts;
-
-    const paint = ensureContrast(color);
-    const s = SHAPES[type] || SHAPES['سيدان'];
-    const g = nextId();
-    const bodyId = `bd-${g}`;
-    const glassId = `gl-${g}`;
-    const rimId = `rm-${g}`;
-    const glowId = `gw-${g}`;
-
-    const wheels = s.wheels.map(([cx, cy, r]) => `
-      <g>
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b0b0d"/>
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/>
-        <circle cx="${cx}" cy="${cy}" r="${r * 0.58}" fill="url(#${rimId})"/>
-        <circle cx="${cx}" cy="${cy}" r="${r * 0.58}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/>
-        ${Array.from({ length: 6 }).map((_, i) => {
-          const a = (i * Math.PI) / 3;
-          const x1 = cx + Math.cos(a) * r * 0.16, y1 = cy + Math.sin(a) * r * 0.16;
-          const x2 = cx + Math.cos(a) * r * 0.52, y2 = cy + Math.sin(a) * r * 0.52;
-          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(0,0,0,.38)" stroke-width="1.6" stroke-linecap="round"/>`;
-        }).join('')}
-        <circle cx="${cx}" cy="${cy}" r="${r * 0.14}" fill="#1b1b20"/>
-      </g>`).join('');
-
-    return `
-<svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="سيارة">
-  <defs>
-    <linearGradient id="${bodyId}" x1="0" y1="0" x2="0.25" y2="1">
-      <stop offset="0%" stop-color="${lighten(paint, 34)}"/>
-      <stop offset="42%" stop-color="${paint}"/>
-      <stop offset="100%" stop-color="${darken(paint, 42)}"/>
-    </linearGradient>
-    <linearGradient id="${glassId}" x1="0" y1="0" x2="0.4" y2="1">
-      <stop offset="0%" stop-color="#9fb6d6" stop-opacity=".55"/>
-      <stop offset="55%" stop-color="#2a3648" stop-opacity=".9"/>
-      <stop offset="100%" stop-color="#10161f"/>
-    </linearGradient>
-    <radialGradient id="${rimId}" cx="0.5" cy="0.45" r="0.6">
-      <stop offset="0%" stop-color="#e8e9ee"/>
-      <stop offset="55%" stop-color="#a9adb8"/>
-      <stop offset="100%" stop-color="#5c606b"/>
-    </radialGradient>
-    <radialGradient id="${glowId}" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="${accent}" stop-opacity=".30"/>
-      <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-
-  <!-- ambient glow -->
-  <ellipse cx="210" cy="150" rx="190" ry="86" fill="url(#${glowId})"/>
-
-  <!-- ground shadow -->
-  <ellipse cx="208" cy="${s.ground + 4}" rx="146" ry="11" fill="#000" opacity=".55"/>
-
-  <!-- body -->
-  <path d="${s.body}" fill="url(#${bodyId})"/>
-  <path d="${s.body}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.4"/>
-
-  <!-- windows -->
-  <g fill="url(#${glassId})" stroke="rgba(255,255,255,.16)" stroke-width="1">
-    ${s.windows.split(' M').map((p, i) => `<path d="${i ? 'M' + p : p}"/>`).join('')}
-  </g>
-
-  <!-- roof highlight -->
-  <path d="${s.roof}" stroke="rgba(255,255,255,.4)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-
-  <!-- body crease -->
-  <path d="M86 ${s.ground - 22} L330 ${s.ground - 26}" stroke="rgba(255,255,255,.13)" stroke-width="1.4" stroke-linecap="round"/>
-
-  <!-- lights -->
-  <path d="${s.light}" fill="#fff8e2"/>
-  <path d="${s.light}" fill="${accent}" opacity=".35"/>
-  <path d="${s.tail}" fill="#ff4d5e"/>
-
-  <!-- door line + handle -->
-  <path d="M200 ${s.ground - 52} L200 ${s.ground - 8}" stroke="rgba(0,0,0,.30)" stroke-width="1.4"/>
-  <rect x="176" y="${s.ground - 44}" width="15" height="3.4" rx="1.7" fill="rgba(255,255,255,.34)"/>
-  <rect x="212" y="${s.ground - 44}" width="15" height="3.4" rx="1.7" fill="rgba(255,255,255,.34)"/>
-
-  <!-- mirror -->
-  <path d="M198 ${s.ground - 66} l-14 -5 l1 7 l13 2 z" fill="${darken(paint, 40)}"/>
-
-  ${wheels}
-
-  <!-- gloss sweep -->
-  <path d="${s.body}" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="14" opacity=".35"/>
-</svg>`;
-  }
-
-  /* small colour helpers */
-  function parseColor(c) {
-    if (c.startsWith('rgb')) return c.match(/\d+/g).map(Number).slice(0, 3);
-    const h = c.replace('#', '');
-    const n = h.length === 3 ? h.split('').map(x => x + x).join('') : h;
-    return [parseInt(n.slice(0, 2), 16), parseInt(n.slice(2, 4), 16), parseInt(n.slice(4, 6), 16)];
-  }
-  function lighten(c, amt) {
-    const [r, g, b] = parseColor(c);
-    return `rgb(${Math.min(255, r + amt)},${Math.min(255, g + amt)},${Math.min(255, b + amt)})`;
-  }
-  function darken(c, amt) {
-    const [r, g, b] = parseColor(c);
-    return `rgb(${Math.max(0, r - amt)},${Math.max(0, g - amt)},${Math.max(0, b - amt)})`;
-  }
-  /* keep near-black paint readable against the dark stage */
-  function ensureContrast(c) {
-    const [r, g, b] = parseColor(c);
-    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    if (lum >= 64) return c;
-    const k = ((64 - lum) / 64) * 0.62;
-    const mix = v => Math.round(v + (152 - v) * k);
-    return `rgb(${mix(r)},${mix(g)},${mix(b)})`;
-  }
+  const photoAlt = car => `${car.name} موديل ${car.year} — ${car.trim}`;
 
   /* ---------------------------------------------------------
      2. INVENTORY DATA
   --------------------------------------------------------- */
   const CARS = [
     /* ---------- للبيع ---------- */
-    { id: 's1', mode: 'sale', brand: 'مرسيدس', name: 'مرسيدس C200', trim: 'AMG Line · فل أوبشن', type: 'سيدان', year: 2024, km: '12,000', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1850000, old: 1920000, color: '#c9ccd4', badge: 'وارد الخليج', tag: 'gold', feat: ['فتحة سقف بانوراما', 'كاميرا 360', 'مقاعد جلد طبيعي', 'نظام صوت Burmester', 'حساسات ركن أمامية وخلفية', 'ضمان سنة'] },
-    { id: 's2', mode: 'sale', brand: 'بي إم دبليو', name: 'بي إم دبليو 320i', trim: 'Sport Line', type: 'سيدان', year: 2023, km: '28,500', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1650000, color: '#2f5ea8', badge: 'فحص كامل', tag: 'green', feat: ['شاشة 10.25 بوصة', 'مقاعد رياضية', 'إضاءة LED محيطية', 'Apple CarPlay', 'عجلات 18 بوصة'] },
-    { id: 's3', mode: 'sale', brand: 'تويوتا', name: 'تويوتا كورولا', trim: 'Elite · 1.6', type: 'سيدان', year: 2024, km: '9,800', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1150000, color: '#f0f1f4', badge: 'زيرو كيلو', tag: 'blue', feat: ['حساسات خلفية', 'شاشة وسائط', 'كاميرا خلفية', 'مثبت سرعة', 'مفتاح ذكي'] },
-    { id: 's4', mode: 'sale', brand: 'هيونداي', name: 'هيونداي توسان', trim: 'Smart Plus', type: 'SUV', year: 2024, km: '15,200', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1480000, color: '#3f6f5a', badge: 'الأكثر طلبًا', tag: 'gold', feat: ['فتحة سقف', 'مقاعد مدفأة', 'شاشة 10 بوصة', 'كاميرا خلفية', 'حساسات ركن'] },
-    { id: 's5', mode: 'sale', brand: 'كيا', name: 'كيا سبورتاج', trim: 'GT Line', type: 'SUV', year: 2023, km: '34,100', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1390000, old: 1450000, color: '#8a1f2c', badge: 'سعر مخفض', tag: 'blue', feat: ['فتحة سقف بانوراما', 'شاشة 12.3 بوصة', 'مقاعد جلد', 'نظام صوت JBL', 'حساسات 360'] },
-    { id: 's6', mode: 'sale', brand: 'نيسان', name: 'نيسان صني', trim: 'Super Saloon', type: 'سيدان', year: 2023, km: '42,000', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 620000, color: '#b9bcc4', badge: 'مناسب للبداية', tag: 'green', feat: ['تكييف قوي', 'كاميرا خلفية', 'حساسات ركن', 'بلوتوث', 'مرايا كهرباء'] },
-    { id: 's7', mode: 'sale', brand: 'شيفروليه', name: 'شيفروليه كابتيفا', trim: 'LT · 7 راكب', type: 'SUV', year: 2022, km: '51,300', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 7, price: 1050000, color: '#3b4a5c', badge: 'عائلية', tag: 'blue', feat: ['7 مقاعد', 'تكييف خلفي', 'كاميرا خلفية', 'شاشة لمس', 'حساسات'] },
-    { id: 's8', mode: 'sale', brand: 'أودي', name: 'أودي A5', trim: 'S Line · كوبيه', type: 'كوبيه', year: 2023, km: '18,700', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 4, price: 2400000, color: '#16181d', badge: 'نسخة نادرة', tag: 'gold', feat: ['محرك 252 حصان', 'Quattro دفع رباعي', 'مقاعد رياضية', 'نظام صوت Bang & Olufsen', 'فتحة سقف'] },
-    { id: 's9', mode: 'sale', brand: 'لاند روفر', name: 'لاند روفر ديسكفري', trim: 'HSE', type: 'SUV', year: 2022, km: '63,400', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 7, price: 3100000, color: '#e8e6e1', badge: 'فحص كامل', tag: 'green', feat: ['تعليق هوائي', '7 مقاعد', 'فتحة سقف', 'نظام صوت Meridian', 'كاميرا 360'] },
-    { id: 's10', mode: 'sale', brand: 'فيات', name: 'فيات تيبو', trim: '1.4 T-Jet', type: 'سيدان', year: 2023, km: '26,900', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 690000, color: '#c02636', badge: 'أقساط متاحة', tag: 'blue', feat: ['محرك تيربو', 'شاشة 7 بوصة', 'حساسات خلفية', 'تكييف تاتش', 'مثبت سرعة'] },
-    { id: 's11', mode: 'sale', brand: 'ميتسوبيشي', name: 'ميتسوبيشي L200', trim: 'دوبل كابينة', type: 'بيك أب', year: 2023, km: '38,600', gear: 'يدوي', fuel: 'ديزل', seats: 5, price: 980000, color: '#5a6470', badge: 'شغل شاق', tag: 'green', feat: ['دفع رباعي', 'صندوق 1.5 طن', 'كابينة مزدوجة', 'تعليق مقوى', 'هيكل حماية'] },
-    { id: 's12', mode: 'sale', brand: 'فولكس فاجن', name: 'جولف GTI', trim: '2.0 TSI', type: 'هاتشباك', year: 2022, km: '31,200', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1250000, color: '#d94a1e', badge: 'رياضية', tag: 'gold', feat: ['محرك 245 حصان', 'فتيس DSG', 'مقاعد GTI', 'نظام صوت Dynaudio', 'جنوط 18'] },
-    { id: 's13', mode: 'sale', brand: 'تسلا', name: 'تسلا موديل 3', trim: 'Long Range', type: 'سيدان', year: 2024, km: '7,400', gear: 'أوتوماتيك', fuel: 'كهرباء', seats: 5, price: 2150000, color: '#7a8a9a', badge: 'كهربائية', tag: 'blue', feat: ['مدى 620 كم', 'Autopilot', 'شحن سريع', 'سقف زجاجي بانورامي', 'شاشة 15 بوصة'] },
+    { id: 's1', photo: 'images/cars/s1.jpg', mode: 'sale', brand: 'مرسيدس', name: 'مرسيدس C200', trim: 'AMG Line · فل أوبشن', type: 'سيدان', year: 2024, km: '12,000', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1850000, old: 1920000, color: '#c9ccd4', badge: 'وارد الخليج', tag: 'accent', feat: ['فتحة سقف بانوراما', 'كاميرا 360', 'مقاعد جلد طبيعي', 'نظام صوت Burmester', 'حساسات ركن أمامية وخلفية', 'ضمان سنة'] },
+    { id: 's2', photo: 'images/cars/s2.jpg', mode: 'sale', brand: 'بي إم دبليو', name: 'بي إم دبليو 320i', trim: 'Sport Line', type: 'سيدان', year: 2023, km: '28,500', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1650000, color: '#2f5ea8', badge: 'فحص كامل', tag: 'green', feat: ['شاشة 10.25 بوصة', 'مقاعد رياضية', 'إضاءة LED محيطية', 'Apple CarPlay', 'عجلات 18 بوصة'] },
+    { id: 's3', photo: 'images/cars/s3.jpg', mode: 'sale', brand: 'تويوتا', name: 'تويوتا كورولا', trim: 'Elite · 1.6', type: 'سيدان', year: 2024, km: '9,800', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1150000, color: '#f0f1f4', badge: 'زيرو كيلو', tag: 'blue', feat: ['حساسات خلفية', 'شاشة وسائط', 'كاميرا خلفية', 'مثبت سرعة', 'مفتاح ذكي'] },
+    { id: 's4', photo: 'images/cars/s4.jpg', mode: 'sale', brand: 'هيونداي', name: 'هيونداي توسان', trim: 'Smart Plus', type: 'SUV', year: 2024, km: '15,200', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1480000, color: '#3f6f5a', badge: 'الأكثر طلبًا', tag: 'accent', feat: ['فتحة سقف', 'مقاعد مدفأة', 'شاشة 10 بوصة', 'كاميرا خلفية', 'حساسات ركن'] },
+    { id: 's5', photo: 'images/cars/s5.jpg', mode: 'sale', brand: 'كيا', name: 'كيا سبورتاج', trim: 'GT Line', type: 'SUV', year: 2023, km: '34,100', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1390000, old: 1450000, color: '#8a1f2c', badge: 'سعر مخفض', tag: 'blue', feat: ['فتحة سقف بانوراما', 'شاشة 12.3 بوصة', 'مقاعد جلد', 'نظام صوت JBL', 'حساسات 360'] },
+    { id: 's6', photo: 'images/cars/s6.jpg', mode: 'sale', brand: 'نيسان', name: 'نيسان صني', trim: 'Super Saloon', type: 'سيدان', year: 2023, km: '42,000', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 620000, color: '#b9bcc4', badge: 'مناسب للبداية', tag: 'green', feat: ['تكييف قوي', 'كاميرا خلفية', 'حساسات ركن', 'بلوتوث', 'مرايا كهرباء'] },
+    { id: 's7', photo: 'images/cars/s7.jpg', mode: 'sale', brand: 'شيفروليه', name: 'شيفروليه كابتيفا', trim: 'LT · 7 راكب', type: 'SUV', year: 2022, km: '51,300', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 7, price: 1050000, color: '#3b4a5c', badge: 'عائلية', tag: 'blue', feat: ['7 مقاعد', 'تكييف خلفي', 'كاميرا خلفية', 'شاشة لمس', 'حساسات'] },
+    { id: 's8', photo: 'images/cars/s8.jpg', mode: 'sale', brand: 'أودي', name: 'أودي A5', trim: 'S Line · كوبيه', type: 'كوبيه', year: 2023, km: '18,700', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 4, price: 2400000, color: '#16181d', badge: 'نسخة نادرة', tag: 'accent', feat: ['محرك 252 حصان', 'Quattro دفع رباعي', 'مقاعد رياضية', 'نظام صوت Bang & Olufsen', 'فتحة سقف'] },
+    { id: 's9', photo: 'images/cars/s9.jpg', mode: 'sale', brand: 'لاند روفر', name: 'لاند روفر ديسكفري', trim: 'HSE', type: 'SUV', year: 2022, km: '63,400', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 7, price: 3100000, color: '#e8e6e1', badge: 'فحص كامل', tag: 'green', feat: ['تعليق هوائي', '7 مقاعد', 'فتحة سقف', 'نظام صوت Meridian', 'كاميرا 360'] },
+    { id: 's10', photo: 'images/cars/s10.jpg', mode: 'sale', brand: 'فيات', name: 'فيات تيبو', trim: '1.4 T-Jet', type: 'سيدان', year: 2023, km: '26,900', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 690000, color: '#c02636', badge: 'أقساط متاحة', tag: 'blue', feat: ['محرك تيربو', 'شاشة 7 بوصة', 'حساسات خلفية', 'تكييف تاتش', 'مثبت سرعة'] },
+    { id: 's11', photo: 'images/cars/s11.jpg', mode: 'sale', brand: 'ميتسوبيشي', name: 'ميتسوبيشي L200', trim: 'دوبل كابينة', type: 'بيك أب', year: 2023, km: '38,600', gear: 'يدوي', fuel: 'ديزل', seats: 5, price: 980000, color: '#5a6470', badge: 'شغل شاق', tag: 'green', feat: ['دفع رباعي', 'صندوق 1.5 طن', 'كابينة مزدوجة', 'تعليق مقوى', 'هيكل حماية'] },
+    { id: 's12', photo: 'images/cars/s12.jpg', mode: 'sale', brand: 'فولكس فاجن', name: 'جولف GTI', trim: '2.0 TSI', type: 'هاتشباك', year: 2022, km: '31,200', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1250000, color: '#d94a1e', badge: 'رياضية', tag: 'accent', feat: ['محرك 245 حصان', 'فتيس DSG', 'مقاعد GTI', 'نظام صوت Dynaudio', 'جنوط 18'] },
+    { id: 's13', photo: 'images/cars/s13.jpg', mode: 'sale', brand: 'تسلا', name: 'تسلا موديل 3', trim: 'Long Range', type: 'سيدان', year: 2024, km: '7,400', gear: 'أوتوماتيك', fuel: 'كهرباء', seats: 5, price: 2150000, color: '#7a8a9a', badge: 'كهربائية', tag: 'blue', feat: ['مدى 620 كم', 'Autopilot', 'شحن سريع', 'سقف زجاجي بانورامي', 'شاشة 15 بوصة'] },
 
     /* ---------- للإيجار ---------- */
-    { id: 'r1', mode: 'rent', brand: 'تويوتا', name: 'تويوتا ياريس', trim: 'اقتصادية · يومي', type: 'هاتشباك', year: 2024, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1200, color: '#dfe2e8', badge: 'الأكثر إيجارًا', tag: 'gold', feat: ['تكييف', 'بلوتوث', 'حساسات ركن', 'تأمين شامل', 'توصيل مجاني داخل القاهرة'] },
-    { id: 'r2', mode: 'rent', brand: 'هيونداي', name: 'هيونداي إلنترا', trim: 'عائلية · يومي', type: 'سيدان', year: 2023, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1600, color: '#3c5a8f', badge: 'متاحة الآن', tag: 'green', feat: ['كاميرا خلفية', 'شاشة لمس', 'تأمين شامل', 'كرسي أطفال متاح', 'توصيل المطار'] },
-    { id: 'r3', mode: 'rent', brand: 'كيا', name: 'كيا سيراتو', trim: 'سيدان · يومي', type: 'سيدان', year: 2024, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1500, color: '#9aa3ad', badge: 'جديدة', tag: 'blue', feat: ['CarPlay', 'حساسات 360', 'تأمين شامل', 'صيانة دورية', 'استبدال فوري'] },
-    { id: 'r4', mode: 'rent', brand: 'بي إم دبليو', name: 'بي إم دبليو 520i', trim: 'فخمة · يومي', type: 'سيدان', year: 2023, km: '200 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 4500, color: '#1a1c22', badge: 'VIP', tag: 'gold', feat: ['سائق اختياري', 'مقاعد جلد', 'فتحة سقف', 'تأمين شامل', 'توصيل لأي مكان'] },
-    { id: 'r5', mode: 'rent', brand: 'مرسيدس', name: 'مرسيدس V-Class', trim: 'فان · عائلي', type: 'SUV', year: 2023, km: '300 كم/يوم', gear: 'أوتوماتيك', fuel: 'ديزل', seats: 8, price: 6000, color: '#2b2f36', badge: '8 مقاعد', tag: 'blue', feat: ['8 مقاعد جلد', 'شاشات خلفية', 'سائق اختياري', 'تكييف منفصل', 'مساحة أمتعة كبيرة'] },
-    { id: 'r6', mode: 'rent', brand: 'لاند روفر', name: 'رينج روفر إيفوك', trim: 'SUV · يومي', type: 'SUV', year: 2022, km: '200 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 5500, color: '#e6e4df', badge: 'فخمة', tag: 'gold', feat: ['دفع رباعي', 'فتحة سقف', 'نظام صوت Meridian', 'تأمين شامل', 'توصيل مجاني'] },
-    { id: 'r7', mode: 'rent', brand: 'شيفروليه', name: 'شيفروليه أوبترا', trim: 'اقتصادية · يومي', type: 'سيدان', year: 2023, km: '300 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1300, color: '#6d7a86', badge: 'أفضل سعر', tag: 'green', feat: ['تكييف', 'كاميرا خلفية', 'تأمين شامل', 'بنزين ممتلئ', 'بدون مقدم'] },
-    { id: 'r8', mode: 'rent', brand: 'نيسان', name: 'نيسان X-Trail', trim: 'SUV · أسبوعي', type: 'SUV', year: 2023, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 7, price: 2800, color: '#41504a', badge: '7 مقاعد', tag: 'blue', feat: ['7 مقاعد', 'دفع رباعي', 'كاميرا 360', 'تأمين شامل', 'توصيل الساحل'] }
+    { id: 'r1', photo: 'images/cars/r1.jpg', mode: 'rent', brand: 'تويوتا', name: 'تويوتا ياريس', trim: 'اقتصادية · يومي', type: 'هاتشباك', year: 2024, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1200, color: '#dfe2e8', badge: 'الأكثر إيجارًا', tag: 'accent', feat: ['تكييف', 'بلوتوث', 'حساسات ركن', 'تأمين شامل', 'توصيل مجاني داخل القاهرة'] },
+    { id: 'r2', photo: 'images/cars/r2.jpg', mode: 'rent', brand: 'هيونداي', name: 'هيونداي إلنترا', trim: 'عائلية · يومي', type: 'سيدان', year: 2023, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1600, color: '#3c5a8f', badge: 'متاحة الآن', tag: 'green', feat: ['كاميرا خلفية', 'شاشة لمس', 'تأمين شامل', 'كرسي أطفال متاح', 'توصيل المطار'] },
+    { id: 'r3', photo: 'images/cars/r3.jpg', mode: 'rent', brand: 'كيا', name: 'كيا سيراتو', trim: 'سيدان · يومي', type: 'سيدان', year: 2024, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1500, color: '#9aa3ad', badge: 'جديدة', tag: 'blue', feat: ['CarPlay', 'حساسات 360', 'تأمين شامل', 'صيانة دورية', 'استبدال فوري'] },
+    { id: 'r4', photo: 'images/cars/r4.jpg', mode: 'rent', brand: 'بي إم دبليو', name: 'بي إم دبليو 520i', trim: 'فخمة · يومي', type: 'سيدان', year: 2023, km: '200 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 4500, color: '#1a1c22', badge: 'VIP', tag: 'accent', feat: ['سائق اختياري', 'مقاعد جلد', 'فتحة سقف', 'تأمين شامل', 'توصيل لأي مكان'] },
+    { id: 'r5', photo: 'images/cars/r5.jpg', mode: 'rent', brand: 'مرسيدس', name: 'مرسيدس V-Class', trim: 'فان · عائلي', type: 'SUV', year: 2023, km: '300 كم/يوم', gear: 'أوتوماتيك', fuel: 'ديزل', seats: 8, price: 6000, color: '#2b2f36', badge: '8 مقاعد', tag: 'blue', feat: ['8 مقاعد جلد', 'شاشات خلفية', 'سائق اختياري', 'تكييف منفصل', 'مساحة أمتعة كبيرة'] },
+    { id: 'r6', photo: 'images/cars/r6.jpg', mode: 'rent', brand: 'لاند روفر', name: 'رينج روفر إيفوك', trim: 'SUV · يومي', type: 'SUV', year: 2022, km: '200 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 5500, color: '#e6e4df', badge: 'فخمة', tag: 'accent', feat: ['دفع رباعي', 'فتحة سقف', 'نظام صوت Meridian', 'تأمين شامل', 'توصيل مجاني'] },
+    { id: 'r7', photo: 'images/cars/r7.jpg', mode: 'rent', brand: 'شيفروليه', name: 'شيفروليه أوبترا', trim: 'اقتصادية · يومي', type: 'سيدان', year: 2023, km: '300 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 5, price: 1300, color: '#6d7a86', badge: 'أفضل سعر', tag: 'green', feat: ['تكييف', 'كاميرا خلفية', 'تأمين شامل', 'بنزين ممتلئ', 'بدون مقدم'] },
+    { id: 'r8', photo: 'images/cars/r8.jpg', mode: 'rent', brand: 'نيسان', name: 'نيسان X-Trail', trim: 'SUV · أسبوعي', type: 'SUV', year: 2023, km: '250 كم/يوم', gear: 'أوتوماتيك', fuel: 'بنزين', seats: 7, price: 2800, color: '#41504a', badge: '7 مقاعد', tag: 'blue', feat: ['7 مقاعد', 'دفع رباعي', 'كاميرا 360', 'تأمين شامل', 'توصيل الساحل'] }
   ];
 
   const BRANDS = ['مرسيدس', 'بي إم دبليو', 'أودي', 'تويوتا', 'هيونداي', 'كيا', 'نيسان', 'شيفروليه', 'لاند روفر', 'فيات', 'ميتسوبيشي', 'فولكس فاجن', 'تسلا'];
@@ -275,13 +106,14 @@
     <article class="card" data-id="${car.id}" style="animation-delay:${Math.min(i * 55, 420)}ms">
       <div class="card__media">
         <div class="card__badges">
-          <span class="badge badge--${car.tag || 'gold'}">${car.badge || 'متاحة'}</span>
+          <span class="badge badge--${car.tag || 'accent'}">${car.badge || 'متاحة'}</span>
           <span class="badge">${car.year}</span>
         </div>
         <button class="card__fav ${isFav ? 'is-on' : ''}" data-fav="${car.id}" aria-label="أضف للمفضلة">
           <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.4A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 7 3.6C19 15.4 12 20 12 20z"/></svg>
         </button>
-        ${carSVG({ color: car.color, type: car.type })}
+        <img class="card__img" src="${car.photo}" alt="${photoAlt(car)}"
+             width="1200" height="750" loading="${i < 3 ? 'eager' : 'lazy'}" />
       </div>
 
       <div class="card__body">
@@ -305,7 +137,7 @@
             <button class="iconBtn" data-open="${car.id}" aria-label="التفاصيل" title="التفاصيل">
               <svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
             </button>
-            <button class="iconBtn" data-book="${car.id}" aria-label="${car.mode === 'rent' ? 'احجز' : 'احجز تجربة'}" title="${car.mode === 'rent' ? 'احجز العربية' : 'احجز تجربة قيادة'}" style="background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#141005;border-color:transparent">
+            <button class="iconBtn" data-book="${car.id}" aria-label="${car.mode === 'rent' ? 'احجز' : 'احجز تجربة'}" title="${car.mode === 'rent' ? 'احجز العربية' : 'احجز تجربة قيادة'}" style="background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;border-color:transparent">
               <svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
@@ -409,7 +241,8 @@
 
     modalBody.innerHTML = `
       <div class="mHero">
-        ${carSVG({ color: car.color, type: car.type, big: true })}
+        <img class="mHero__img" src="${car.photo}" alt="${photoAlt(car)}"
+             width="1200" height="750" />
         <div class="mHero__price">${priceBlock}</div>
       </div>
       <div class="mBody">
@@ -431,7 +264,7 @@
         </div>
 
         <div class="mCta">
-          <button class="btn btn--gold" data-book="${car.id}">
+          <button class="btn btn--accent" data-book="${car.id}">
             ${car.mode === 'rent' ? 'احجز العربية' : 'احجز تجربة قيادة'}
             <svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
@@ -533,10 +366,14 @@
   }
 
   /* ---------------------------------------------------------
-     11. HERO + SCENE ART
+     11. HERO + WHY-US PHOTO
   --------------------------------------------------------- */
-  $('#heroCar').innerHTML = carSVG({ color: '#c9ccd4', type: 'سيدان', big: true });
-  $('#whyScene').innerHTML = carSVG({ color: '#2f5ea8', type: 'SUV', big: true });
+  const heroCar = CARS.find(c => c.id === 's1');
+  const whyCar = CARS.find(c => c.id === 's4');
+  $('#heroCar').innerHTML =
+    `<img src="${heroCar.photo}" alt="${photoAlt(heroCar)}" width="1200" height="750" />`;
+  $('#whyScene').innerHTML =
+    `<img src="${whyCar.photo}" alt="${photoAlt(whyCar)}" width="1200" height="750" loading="lazy" />`;
 
   /* marquee brands */
   const mRow = BRANDS.map(b => `<span>${b}</span>`).join('');
