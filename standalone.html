@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>معرض الأصيل للسيارات | بيع وشراء وإيجار</title>
-<meta name="description" content="معرض الأصيل للسيارات — بيع وشراء وإيجار أحدث الموديلات في مصر. سيارات مفحوصة بالكامل، تقسيط ميسر، وتجربة قيادة مجانية." />
+<title>معرض الشاذلي للسيارات | بيع وشراء وإيجار</title>
+<meta name="description" content="معرض الشاذلي للسيارات — بيع وشراء وإيجار أحدث الموديلات في مصر. سيارات مفحوصة بالكامل، تقسيط ميسر، وتجربة قيادة مجانية." />
 <meta name="theme-color" content="#0a0a0c" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0a0c'/%3E%3Cpath d='M18 62h64l-6-16a8 8 0 0 0-7-5H31a8 8 0 0 0-7 5z' fill='%23d51b26'/%3E%3Ccircle cx='32' cy='66' r='7' fill='%23fff'/%3E%3Ccircle cx='68' cy='66' r='7' fill='%23fff'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
 <style>
 /* ============================================================
-   معرض الأصيل للسيارات — styles.css
+   معرض الشاذلي للسيارات — styles.css
    Dark premium theme · RTL · motion-first
    ============================================================ */
 
@@ -198,7 +198,7 @@ ul{ margin:0; padding:0; list-style:none; }
   will-change:transform; overflow:hidden;
 }
 .btn svg{ width:17px; height:17px; flex:0 0 auto; transition:transform .4s var(--ease); }
-.btn:hover{ transform:translateY(-2px); }
+.btn:hover{ transform:translateY(-2px) scale(1.02); }
 .btn:active{ transform:translateY(0) scale(.985); }
 
 .btn--accent{
@@ -922,6 +922,45 @@ ul{ margin:0; padding:0; list-style:none; }
 .reveal[data-delay="5"]{ transition-delay:.4s; }
 
 /* ============================================================
+   ENTRY MOTION
+   Option 3: sections ease in as they enter the viewport, buttons
+   lift slightly on hover, and desktop pointers get a soft custom
+   cursor. Nothing here blocks scrolling or reading, and every
+   piece is skipped for reduced-motion users and touch devices.
+   ============================================================ */
+.sec-anim{
+  opacity:0; transform:translateY(22px);
+  transition:opacity .75s var(--ease), transform .75s var(--ease);
+}
+.sec-anim.is-in{ opacity:1; transform:none; }
+
+/* custom cursor: a dot that tracks exactly, a ring that trails it */
+.cursor-dot,.cursor-ring{
+  position:fixed; top:0; left:0; z-index:9998; pointer-events:none;
+  border-radius:50%; opacity:0; will-change:transform;
+}
+.cursor-dot{
+  width:6px; height:6px; margin:-3px 0 0 -3px;
+  background:var(--accent-2);
+  transition:opacity .25s var(--ease);
+}
+.cursor-ring{
+  width:30px; height:30px; margin:-15px 0 0 -15px;
+  border:1.5px solid rgba(255,95,104,.42);
+  transition:opacity .25s var(--ease), width .3s var(--ease), height .3s var(--ease),
+             margin .3s var(--ease), border-color .3s, background .3s;
+}
+html.has-cursor, html.has-cursor *{ cursor:none !important; }
+html.has-cursor input, html.has-cursor textarea, html.has-cursor select{ cursor:auto !important; }
+html.is-cursor-hot .cursor-ring{
+  width:50px; height:50px; margin:-25px 0 0 -25px;
+  border-color:rgba(255,95,104,.8); background:rgba(213,27,38,.13);
+}
+@media (hover:none){
+  .cursor-dot,.cursor-ring{ display:none; }
+}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width:1080px){
@@ -994,9 +1033,12 @@ ul{ margin:0; padding:0; list-style:none; }
     transition-duration:.001ms !important; scroll-behavior:auto !important;
   }
   .reveal{ opacity:1; transform:none; }
+  .sec-anim{ opacity:1; transform:none; }
+  .cursor-dot,.cursor-ring{ display:none; }
 }
 
 </style>
+<noscript><style>.reveal,.sec-anim{ opacity:1 !important; transform:none !important; }</style></noscript>
 </head>
 <body>
 
@@ -1010,7 +1052,7 @@ ul{ margin:0; padding:0; list-style:none; }
     </svg>
   </div>
   <div class="loader__bar"><span></span></div>
-  <p>معرض الأصيل</p>
+  <p>معرض الشاذلي</p>
 </div>
 
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -1027,7 +1069,7 @@ ul{ margin:0; padding:0; list-style:none; }
         </svg>
       </span>
       <span class="brand__text">
-        <strong>معرض الأصيل</strong>
+        <strong>معرض الشاذلي</strong>
         <small>سيارات مختارة بعناية</small>
       </span>
     </a>
@@ -1036,7 +1078,7 @@ ul{ margin:0; padding:0; list-style:none; }
       <a href="#top">الرئيسية</a>
       <a href="#inventory">المعروضات</a>
       <a href="#services">خدماتنا</a>
-      <a href="#why">ليه الأصيل</a>
+      <a href="#why">ليه الشاذلي</a>
       <a href="#contact">تواصل معنا</a>
     </nav>
 
@@ -1139,7 +1181,7 @@ ul{ margin:0; padding:0; list-style:none; }
 </section>
 
 <!-- ============ BRANDS MARQUEE ============ -->
-<section class="marquee" aria-label="الماركات المتوفرة">
+<section class="marquee sec-anim" aria-label="الماركات المتوفرة">
   <div class="marquee__track">
     <div class="marquee__row" id="marqueeRow"></div>
     <div class="marquee__row" aria-hidden="true" id="marqueeRow2"></div>
@@ -1147,7 +1189,7 @@ ul{ margin:0; padding:0; list-style:none; }
 </section>
 
 <!-- ============ INVENTORY ============ -->
-<section class="section inventory" id="inventory">
+<section class="section inventory sec-anim" id="inventory">
   <div class="container">
     <div class="section__head">
       <div>
@@ -1218,7 +1260,7 @@ ul{ margin:0; padding:0; list-style:none; }
 </section>
 
 <!-- ============ SERVICES ============ -->
-<section class="section services" id="services">
+<section class="section services sec-anim" id="services">
   <div class="container">
     <div class="section__head section__head--center">
       <span class="kicker reveal">خدماتنا</span>
@@ -1267,7 +1309,7 @@ ul{ margin:0; padding:0; list-style:none; }
 </section>
 
 <!-- ============ WHY / STATS ============ -->
-<section class="section why" id="why">
+<section class="section why sec-anim" id="why">
   <div class="container why__inner">
     <div class="why__visual reveal">
       <div class="why__frame">
@@ -1281,7 +1323,7 @@ ul{ margin:0; padding:0; list-style:none; }
     </div>
 
     <div class="why__copy">
-      <span class="kicker reveal">ليه الأصيل</span>
+      <span class="kicker reveal">ليه الشاذلي</span>
       <h2 class="reveal" data-delay="1">شفافية كاملة من أول دقيقة</h2>
       <p class="section__sub reveal" data-delay="2">
         مفيش مفاجآت بعد الشراء. كل تفصيلة في العربية مكتوبة قبل ما تدفع مليم، والتاريخ كله موثّق.
@@ -1308,7 +1350,7 @@ ul{ margin:0; padding:0; list-style:none; }
 </section>
 
 <!-- ============ TESTIMONIALS ============ -->
-<section class="section voices">
+<section class="section voices sec-anim">
   <div class="container">
     <div class="section__head section__head--center">
       <span class="kicker reveal">آراء العملاء</span>
@@ -1338,7 +1380,7 @@ ul{ margin:0; padding:0; list-style:none; }
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="section contact" id="contact">
+<section class="section contact sec-anim" id="contact">
   <div class="container contact__inner">
     <div class="contact__copy">
       <span class="kicker reveal">تواصل معنا</span>
@@ -1397,7 +1439,7 @@ ul{ margin:0; padding:0; list-style:none; }
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer class="footer">
+<footer class="footer sec-anim">
   <div class="container footer__inner">
     <div class="footer__brand">
       <a href="#top" class="brand">
@@ -1408,7 +1450,7 @@ ul{ margin:0; padding:0; list-style:none; }
             <circle cx="68" cy="66" r="6" />
           </svg>
         </span>
-        <span class="brand__text"><strong>معرض الأصيل</strong><small>سيارات مختارة بعناية</small></span>
+        <span class="brand__text"><strong>معرض الشاذلي</strong><small>سيارات مختارة بعناية</small></span>
       </a>
       <p>بنبيع ونشتري ونأجّر سيارات بضمان حقيقي وشفافية كاملة. من 2014 في السوق المصري.</p>
     </div>
@@ -1423,7 +1465,7 @@ ul{ margin:0; padding:0; list-style:none; }
 
     <div class="footer__col">
       <h4>معلومات</h4>
-      <a href="#why">ليه الأصيل</a>
+      <a href="#why">ليه الشاذلي</a>
       <a href="#contact">تواصل معنا</a>
       <a href="#contact">الأسئلة الشائعة</a>
       <a href="#contact">سياسة الاسترجاع</a>
@@ -1441,7 +1483,7 @@ ul{ margin:0; padding:0; list-style:none; }
   </div>
 
   <div class="container footer__bottom">
-    <span>© <span id="year">2026</span> معرض الأصيل للسيارات. كل الحقوق محفوظة.</span>
+    <span>© <span id="year">2026</span> معرض الشاذلي للسيارات. كل الحقوق محفوظة.</span>
     <span class="footer__made">صُمّم وطُوّر بعناية · <a href="credits.html">حقوق الصور</a></span>
   </div>
 </footer>
@@ -1464,7 +1506,7 @@ ul{ margin:0; padding:0; list-style:none; }
 
 <script>
 /* ============================================================
-   معرض الأصيل للسيارات — app.js
+   معرض الشاذلي للسيارات — app.js
    Pure vanilla JS: car data + photos, filters, modal, motion
    ============================================================ */
 (() => {
@@ -1951,6 +1993,77 @@ ul{ margin:0; padding:0; list-style:none; }
     hero.addEventListener('mouseleave', () => {
       heroCard.style.transform = 'perspective(1100px) rotateY(0) rotateX(0) translateY(0)';
     });
+  }
+
+  /* ---------------------------------------------------------
+     15b. ENTRY MOTION — section easing + custom cursor
+  --------------------------------------------------------- */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* each section eases in once, the first time it reaches the viewport */
+  const secs = $$('.sec-anim');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    secs.forEach(sec => sec.classList.add('is-in'));
+  } else {
+    const secIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          secIO.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    secs.forEach(sec => secIO.observe(sec));
+  }
+
+  /* custom cursor: desktop pointers only, never on touch or reduced motion */
+  if (finePointer && !reduceMotion) {
+    const root = document.documentElement;
+    const dot = document.createElement('div');
+    const ring = document.createElement('div');
+    dot.className = 'cursor-dot';
+    ring.className = 'cursor-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    dot.setAttribute('aria-hidden', 'true');
+    document.body.append(dot, ring);
+    root.classList.add('has-cursor');
+
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    let rx = mx, ry = my, live = false;
+
+    const show = () => {
+      if (live) return;
+      live = true;
+      rx = mx; ry = my;
+      dot.style.opacity = '1';
+      ring.style.opacity = '1';
+    };
+
+    const onMove = e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+      show();
+      const hit = e.target instanceof Element &&
+        e.target.closest('a,button,.card,.svc,.voice,.segmented__btn,input,select,textarea');
+      root.classList.toggle('is-cursor-hot', !!hit);
+    };
+
+    const trail = () => {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+      requestAnimationFrame(trail);
+    };
+
+    window.addEventListener('mousemove', onMove, { passive: true });
+    document.addEventListener('mouseleave', () => {
+      live = false;
+      dot.style.opacity = '0';
+      ring.style.opacity = '0';
+      root.classList.remove('is-cursor-hot');
+    });
+    requestAnimationFrame(trail);
   }
 
   /* ---------------------------------------------------------
