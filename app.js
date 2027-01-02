@@ -392,7 +392,6 @@
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
 
-  $$('.reveal').forEach(el => io.observe(el));
 
   /* re-observe cards after each render */
   const gridObserver = new MutationObserver(() => {
@@ -422,14 +421,6 @@
       counterIO.unobserve(el);
     });
   }, { threshold: 0.6 });
-  $$('.counter').forEach(el => counterIO.observe(el));
-
-  /* fallback: if the observer never fires, show the final numbers */
-  setTimeout(() => {
-    $$('.counter').forEach(el => {
-      if (el.textContent.trim() === '0') el.textContent = el.dataset.target + (el.dataset.suffix || '');
-    });
-  }, 3500);
 
   /* ---------------------------------------------------------
      14. NAV BEHAVIOUR
@@ -496,10 +487,9 @@
 
   /* each section eases in once, the first time it reaches the viewport */
   const secs = $$('.sec-anim');
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    secs.forEach(sec => sec.classList.add('is-in'));
-  } else {
-    const secIO = new IntersectionObserver(entries => {
+  let secIO = null;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    secIO = new IntersectionObserver(entries => {
       entries.forEach(en => {
         if (en.isIntersecting) {
           en.target.classList.add('is-in');
@@ -507,7 +497,23 @@
         }
       });
     }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
-    secs.forEach(sec => secIO.observe(sec));
+  }
+
+  /* entrance motion starts when the opening screen is dismissed */
+  let entranceStarted = false;
+  function startEntrance() {
+    if (entranceStarted) return;
+    entranceStarted = true;
+    $$('.reveal').forEach(el => io.observe(el));
+    $$('.counter').forEach(el => counterIO.observe(el));
+    if (secIO) secs.forEach(sec => secIO.observe(sec));
+    else secs.forEach(sec => sec.classList.add('is-in'));
+    /* fallback: if the observer never fires, show the final numbers */
+    setTimeout(() => {
+      $$('.counter').forEach(el => {
+        if (el.textContent.trim() === '0') el.textContent = el.dataset.target + (el.dataset.suffix || '');
+      });
+    }, 3500);
   }
 
   /* custom cursor: desktop pointers only, never on touch or reduced motion */
@@ -565,6 +571,14 @@
   buildBrandOptions();
   render();
   $('#year').textContent = new Date().getFullYear();
+
+  if (document.documentElement.classList.contains('intro-on')) {
+    document.addEventListener('intro:done', startEntrance, { once: true });
+    /* safety: if the intro never reports back, reveal anyway */
+    setTimeout(startEntrance, 30000);
+  } else {
+    startEntrance();
+  }
 
   window.addEventListener('load', () => {
     setTimeout(() => $('#loader').classList.add('is-done'), 450);
