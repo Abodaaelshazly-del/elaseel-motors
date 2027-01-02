@@ -1,5 +1,5 @@
 /* ============================================================
-   معرض الأصيل للسيارات — styles.css
+   معرض الشاذلي للسيارات — styles.css
    Dark premium theme · RTL · motion-first
    ============================================================ */
 
@@ -185,7 +185,7 @@ ul{ margin:0; padding:0; list-style:none; }
   will-change:transform; overflow:hidden;
 }
 .btn svg{ width:17px; height:17px; flex:0 0 auto; transition:transform .4s var(--ease); }
-.btn:hover{ transform:translateY(-2px); }
+.btn:hover{ transform:translateY(-2px) scale(1.02); }
 .btn:active{ transform:translateY(0) scale(.985); }
 
 .btn--accent{
@@ -909,6 +909,45 @@ ul{ margin:0; padding:0; list-style:none; }
 .reveal[data-delay="5"]{ transition-delay:.4s; }
 
 /* ============================================================
+   ENTRY MOTION
+   Option 3: sections ease in as they enter the viewport, buttons
+   lift slightly on hover, and desktop pointers get a soft custom
+   cursor. Nothing here blocks scrolling or reading, and every
+   piece is skipped for reduced-motion users and touch devices.
+   ============================================================ */
+.sec-anim{
+  opacity:0; transform:translateY(22px);
+  transition:opacity .75s var(--ease), transform .75s var(--ease);
+}
+.sec-anim.is-in{ opacity:1; transform:none; }
+
+/* custom cursor: a dot that tracks exactly, a ring that trails it */
+.cursor-dot,.cursor-ring{
+  position:fixed; top:0; left:0; z-index:9998; pointer-events:none;
+  border-radius:50%; opacity:0; will-change:transform;
+}
+.cursor-dot{
+  width:6px; height:6px; margin:-3px 0 0 -3px;
+  background:var(--accent-2);
+  transition:opacity .25s var(--ease);
+}
+.cursor-ring{
+  width:30px; height:30px; margin:-15px 0 0 -15px;
+  border:1.5px solid rgba(255,95,104,.42);
+  transition:opacity .25s var(--ease), width .3s var(--ease), height .3s var(--ease),
+             margin .3s var(--ease), border-color .3s, background .3s;
+}
+html.has-cursor, html.has-cursor *{ cursor:none !important; }
+html.has-cursor input, html.has-cursor textarea, html.has-cursor select{ cursor:auto !important; }
+html.is-cursor-hot .cursor-ring{
+  width:50px; height:50px; margin:-25px 0 0 -25px;
+  border-color:rgba(255,95,104,.8); background:rgba(213,27,38,.13);
+}
+@media (hover:none){
+  .cursor-dot,.cursor-ring{ display:none; }
+}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width:1080px){
@@ -981,4 +1020,6 @@ ul{ margin:0; padding:0; list-style:none; }
     transition-duration:.001ms !important; scroll-behavior:auto !important;
   }
   .reveal{ opacity:1; transform:none; }
+  .sec-anim{ opacity:1; transform:none; }
+  .cursor-dot,.cursor-ring{ display:none; }
 }
