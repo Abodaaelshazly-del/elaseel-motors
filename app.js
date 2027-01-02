@@ -568,6 +568,7 @@
   /* ---------------------------------------------------------
      16. BOOT
   --------------------------------------------------------- */
+  window.__appReady = true;
   buildBrandOptions();
   render();
   $('#year').textContent = new Date().getFullYear();
