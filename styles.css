@@ -915,12 +915,13 @@ ul{ margin:0; padding:0; list-style:none; }
    ============================================================ */
 .intro{ display:none; }
 html.intro-on .intro{
-  position:fixed; inset:0; z-index:10000;
+  position:fixed; top:0; right:0; bottom:0; left:0; z-index:10000;
   display:grid; place-items:center; padding:24px;
   background:radial-gradient(ellipse 70% 55% at 50% 40%, #17171e 0%, #0b0b0e 60%, #08080a 100%);
   transition:opacity .55s var(--ease), visibility .55s;
 }
 html.intro-on, html.intro-on body{ overflow:hidden; }
+.intro{ touch-action:manipulation; -webkit-user-select:none; user-select:none; }
 .intro.is-off{
   opacity:0; visibility:hidden; pointer-events:none;
   transition:opacity .5s var(--ease) .15s, visibility .5s .15s;
@@ -937,10 +938,11 @@ html.intro-on, html.intro-on body{ overflow:hidden; }
   position:relative; margin-top:26px; width:158px; height:158px;
   padding:0; border:0; border-radius:50%; background:none; cursor:pointer;
   display:grid; place-items:center; -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
   transition:transform .16s var(--ease);
 }
 .intro__ring{
-  position:absolute; inset:0; border-radius:50%;
+  position:absolute; top:0; right:0; bottom:0; left:0; border-radius:50%;
   background:conic-gradient(from 210deg, rgba(255,95,104,0) 0deg, rgba(255,95,104,.55) 90deg,
              rgba(213,27,38,.95) 180deg, rgba(255,95,104,.45) 270deg, rgba(255,95,104,0) 360deg);
   filter:blur(3px); opacity:.75;
@@ -948,7 +950,7 @@ html.intro-on, html.intro-on body{ overflow:hidden; }
   transition:opacity .3s, filter .3s;
 }
 @keyframes introSpin{ to{ transform:rotate(360deg); } }.intro__start::after{
-  content:""; position:absolute; inset:9px; border-radius:50%; pointer-events:none;
+  content:""; position:absolute; top:9px; right:9px; bottom:9px; left:9px; border-radius:50%; pointer-events:none;
   border:1px solid rgba(255,255,255,.09);
   box-shadow:0 0 0 5px rgba(0,0,0,.45), inset 0 0 12px rgba(0,0,0,.6);
 }
@@ -1009,6 +1011,10 @@ html.intro-on, html.intro-on body{ overflow:hidden; }
   padding:26px; border-radius:var(--radius); border:1px dashed var(--line-2);
   color:var(--muted); font-size:14px; text-align:center;
 }
+
+/* if the page script never ran, show everything plainly */
+html.no-motion .reveal,
+html.no-motion .sec-anim{ opacity:1 !important; transform:none !important; }
 
 /* ============================================================
    ENTRY MOTION
