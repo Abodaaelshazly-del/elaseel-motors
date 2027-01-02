@@ -1,5 +1,5 @@
 /* ============================================================
-   معرض الأصيل للسيارات — app.js
+   معرض الشاذلي للسيارات — app.js
    Pure vanilla JS: car data + photos, filters, modal, motion
    ============================================================ */
 (() => {
@@ -486,6 +486,77 @@
     hero.addEventListener('mouseleave', () => {
       heroCard.style.transform = 'perspective(1100px) rotateY(0) rotateX(0) translateY(0)';
     });
+  }
+
+  /* ---------------------------------------------------------
+     15b. ENTRY MOTION — section easing + custom cursor
+  --------------------------------------------------------- */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* each section eases in once, the first time it reaches the viewport */
+  const secs = $$('.sec-anim');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    secs.forEach(sec => sec.classList.add('is-in'));
+  } else {
+    const secIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          secIO.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    secs.forEach(sec => secIO.observe(sec));
+  }
+
+  /* custom cursor: desktop pointers only, never on touch or reduced motion */
+  if (finePointer && !reduceMotion) {
+    const root = document.documentElement;
+    const dot = document.createElement('div');
+    const ring = document.createElement('div');
+    dot.className = 'cursor-dot';
+    ring.className = 'cursor-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    dot.setAttribute('aria-hidden', 'true');
+    document.body.append(dot, ring);
+    root.classList.add('has-cursor');
+
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    let rx = mx, ry = my, live = false;
+
+    const show = () => {
+      if (live) return;
+      live = true;
+      rx = mx; ry = my;
+      dot.style.opacity = '1';
+      ring.style.opacity = '1';
+    };
+
+    const onMove = e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+      show();
+      const hit = e.target instanceof Element &&
+        e.target.closest('a,button,.card,.svc,.voice,.segmented__btn,input,select,textarea');
+      root.classList.toggle('is-cursor-hot', !!hit);
+    };
+
+    const trail = () => {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+      requestAnimationFrame(trail);
+    };
+
+    window.addEventListener('mousemove', onMove, { passive: true });
+    document.addEventListener('mouseleave', () => {
+      live = false;
+      dot.style.opacity = '0';
+      ring.style.opacity = '0';
+      root.classList.remove('is-cursor-hot');
+    });
+    requestAnimationFrame(trail);
   }
 
   /* ---------------------------------------------------------
