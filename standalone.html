@@ -928,12 +928,13 @@ ul{ margin:0; padding:0; list-style:none; }
    ============================================================ */
 .intro{ display:none; }
 html.intro-on .intro{
-  position:fixed; inset:0; z-index:10000;
+  position:fixed; top:0; right:0; bottom:0; left:0; z-index:10000;
   display:grid; place-items:center; padding:24px;
   background:radial-gradient(ellipse 70% 55% at 50% 40%, #17171e 0%, #0b0b0e 60%, #08080a 100%);
   transition:opacity .55s var(--ease), visibility .55s;
 }
 html.intro-on, html.intro-on body{ overflow:hidden; }
+.intro{ touch-action:manipulation; -webkit-user-select:none; user-select:none; }
 .intro.is-off{
   opacity:0; visibility:hidden; pointer-events:none;
   transition:opacity .5s var(--ease) .15s, visibility .5s .15s;
@@ -950,10 +951,11 @@ html.intro-on, html.intro-on body{ overflow:hidden; }
   position:relative; margin-top:26px; width:158px; height:158px;
   padding:0; border:0; border-radius:50%; background:none; cursor:pointer;
   display:grid; place-items:center; -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
   transition:transform .16s var(--ease);
 }
 .intro__ring{
-  position:absolute; inset:0; border-radius:50%;
+  position:absolute; top:0; right:0; bottom:0; left:0; border-radius:50%;
   background:conic-gradient(from 210deg, rgba(255,95,104,0) 0deg, rgba(255,95,104,.55) 90deg,
              rgba(213,27,38,.95) 180deg, rgba(255,95,104,.45) 270deg, rgba(255,95,104,0) 360deg);
   filter:blur(3px); opacity:.75;
@@ -961,7 +963,7 @@ html.intro-on, html.intro-on body{ overflow:hidden; }
   transition:opacity .3s, filter .3s;
 }
 @keyframes introSpin{ to{ transform:rotate(360deg); } }.intro__start::after{
-  content:""; position:absolute; inset:9px; border-radius:50%; pointer-events:none;
+  content:""; position:absolute; top:9px; right:9px; bottom:9px; left:9px; border-radius:50%; pointer-events:none;
   border:1px solid rgba(255,255,255,.09);
   box-shadow:0 0 0 5px rgba(0,0,0,.45), inset 0 0 12px rgba(0,0,0,.6);
 }
@@ -1022,6 +1024,10 @@ html.intro-on, html.intro-on body{ overflow:hidden; }
   padding:26px; border-radius:var(--radius); border:1px dashed var(--line-2);
   color:var(--muted); font-size:14px; text-align:center;
 }
+
+/* if the page script never ran, show everything plainly */
+html.no-motion .reveal,
+html.no-motion .sec-anim{ opacity:1 !important; transform:none !important; }
 
 /* ============================================================
    ENTRY MOTION
@@ -1141,7 +1147,20 @@ html.is-cursor-hot .cursor-ring{
 }
 
 </style>
-<script>document.documentElement.className += " intro-on";</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.className += ' intro-on';
+  /* if the opening screen never finishes wiring itself up, get out of the way */
+  setTimeout(function () {
+    if (window.__introReady) return;
+    var intro = document.getElementById('intro');
+    if (intro) intro.style.display = 'none';
+    root.classList.remove('intro-on');
+    if (!window.__appReady) root.classList.add('no-motion');
+  }, 1500);
+})();
+</script>
 <noscript><style>.reveal,.sec-anim{ opacity:1 !important; transform:none !important; }.loader{ display:none !important; }</style></noscript>
 </head>
 <body>
@@ -1177,46 +1196,90 @@ html.is-cursor-hot .cursor-ring{
 </div>
 
 <script>
-/* opening screen: self-contained, so a broken app.js cannot trap the page */
+/* opening screen: self-contained, and it always gets out of the way */
 (function () {
   var root = document.documentElement;
   var intro = document.getElementById('intro');
   if (!intro) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var opened = false;
   var starting = false;
 
-  function closeIntro() {
-    if (intro.classList.contains('is-off')) return;
-    intro.classList.add('is-off');
-    root.classList.remove('intro-on');
+  function revealMain() {
     var main = document.getElementById('top');
-    if (main) {
-      main.setAttribute('tabindex', '-1');
-      try { main.focus({ preventScroll: true }); } catch (e) { main.focus(); }
-    }
-    document.dispatchEvent(new CustomEvent('intro:done'));
+    if (!main) return;
+    main.setAttribute('tabindex', '-1');
+    try { main.focus({ preventScroll: true }); } catch (e) { try { main.focus(); } catch (e2) {} }
+  }
+
+  function openSite() {
+    if (opened) return;
+    opened = true;
+    try {
+      intro.classList.add('is-off');
+      root.classList.remove('intro-on');
+      if (!window.__appReady) root.classList.add('no-motion');
+      revealMain();
+      document.dispatchEvent(new CustomEvent('intro:done'));
+    } catch (e) {}
+    /* belt and braces: the overlay is gone even if a class or a transition misbehaves */
+    setTimeout(function () {
+      try {
+        intro.style.display = 'none';
+        root.classList.remove('intro-on');
+        if (!window.__appReady) root.classList.add('no-motion');
+      } catch (e) {}
+    }, 700);
   }
 
   function startEngine() {
-    if (starting) return;
+    if (opened || starting) return;
     starting = true;
-    if (reduce) { closeIntro(); return; }
-    intro.classList.add('is-starting');
-    setTimeout(function () { intro.classList.add('is-running'); }, 560);
-    setTimeout(closeIntro, 880);
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) { openSite(); return; }
+    try {
+      intro.classList.add('is-starting');
+      setTimeout(function () { intro.classList.add('is-running'); }, 560);
+    } catch (e) {}
+    setTimeout(openSite, 880);
+    setTimeout(openSite, 1600);   /* hard stop: opens even if the crank stalls */
   }
 
-  window.__introClose = closeIntro;
   var go = document.getElementById('introGo');
-  var skip = document.getElementById('introSkip');
-  if (go) go.addEventListener('click', startEngine);
-  if (skip) skip.addEventListener('click', closeIntro);
+
+  function onTap(e) {
+    var t = e && e.target;
+    if (go && t && (t === go || (go.contains && go.contains(t)))) { startEngine(); return; }
+    openSite();
+  }
+
+  /* any tap anywhere on the opening screen opens the site */
+  intro.addEventListener('click', onTap, false);
+  intro.addEventListener('touchend', onTap, false);
+  intro.addEventListener('pointerup', onTap, false);
+
+  /* a touch that never turns into a tap still opens the site shortly after */
+  var guard = null;
+  function armGuard() {
+    if (guard || opened) return;
+    guard = setTimeout(function () { if (!opened) openSite(); }, 1800);
+  }
+  intro.addEventListener('touchstart', armGuard, false);
+  intro.addEventListener('pointerdown', armGuard, false);
+  intro.addEventListener('mousedown', armGuard, false);
+
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' || e.key === 'Esc') closeIntro();
-  });
-  if (go) setTimeout(function () {
-    try { go.focus({ preventScroll: true }); } catch (e) { go.focus(); }
-  }, 80);
+    if (e.key === 'Escape' || e.key === 'Esc') openSite();
+    else armGuard();
+  }, false);
+
+  /* anything that throws while the screen is up must not keep it up */
+  window.addEventListener('error', function () { if (!opened) openSite(); }, false);
+
+  try { if (go) go.focus({ preventScroll: true }); } catch (e) {}
+
+  window.__introReady = true;
 })();
 </script>
 
@@ -2255,6 +2318,7 @@ html.is-cursor-hot .cursor-ring{
   /* ---------------------------------------------------------
      16. BOOT
   --------------------------------------------------------- */
+  window.__appReady = true;
   buildBrandOptions();
   render();
   $('#year').textContent = new Date().getFullYear();
