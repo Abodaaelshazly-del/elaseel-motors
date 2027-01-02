@@ -11,9 +11,84 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
-<noscript><style>.reveal,.sec-anim{ opacity:1 !important; transform:none !important; }</style></noscript>
+<script>document.documentElement.className += " intro-on";</script>
+<noscript><style>.reveal,.sec-anim{ opacity:1 !important; transform:none !important; }.loader{ display:none !important; }</style></noscript>
 </head>
 <body>
+
+<!-- ============ INTRO ============ -->
+<div class="intro" id="intro" role="dialog" aria-labelledby="introTitle">
+  <div class="intro__inner">
+    <span class="intro__mark" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <path d="M18 62h64l-6-16a8 8 0 0 0-7-5H31a8 8 0 0 0-7 5z" />
+        <circle cx="32" cy="66" r="6" />
+        <circle cx="68" cy="66" r="6" />
+      </svg>
+    </span>
+    <p class="intro__title" id="introTitle">معرض الشاذلي</p>
+    <p class="intro__hint">سيارات مختارة بعناية</p>
+
+    <button class="intro__start" id="introGo" type="button" aria-label="شغّل واستعرض المعرض">
+      <span class="intro__ring" aria-hidden="true"></span>
+      <span class="intro__face" aria-hidden="true">
+        <svg class="intro__icon" viewBox="0 0 24 24">
+          <path d="M12 3.5v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M7.2 6.6a7 7 0 1 0 9.6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span class="intro__startWord">START</span>
+        <span class="intro__engineWord">ENGINE</span>
+      </span>
+    </button>
+
+    <p class="intro__cta">دوس الزرار وشوف المعرض</p>
+    <button class="intro__skip" id="introSkip" type="button">تخطي</button>
+  </div>
+</div>
+
+<script>
+/* opening screen: self-contained, so a broken app.js cannot trap the page */
+(function () {
+  var root = document.documentElement;
+  var intro = document.getElementById('intro');
+  if (!intro) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var starting = false;
+
+  function closeIntro() {
+    if (intro.classList.contains('is-off')) return;
+    intro.classList.add('is-off');
+    root.classList.remove('intro-on');
+    var main = document.getElementById('top');
+    if (main) {
+      main.setAttribute('tabindex', '-1');
+      try { main.focus({ preventScroll: true }); } catch (e) { main.focus(); }
+    }
+    document.dispatchEvent(new CustomEvent('intro:done'));
+  }
+
+  function startEngine() {
+    if (starting) return;
+    starting = true;
+    if (reduce) { closeIntro(); return; }
+    intro.classList.add('is-starting');
+    setTimeout(function () { intro.classList.add('is-running'); }, 560);
+    setTimeout(closeIntro, 880);
+  }
+
+  window.__introClose = closeIntro;
+  var go = document.getElementById('introGo');
+  var skip = document.getElementById('introSkip');
+  if (go) go.addEventListener('click', startEngine);
+  if (skip) skip.addEventListener('click', closeIntro);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Esc') closeIntro();
+  });
+  if (go) setTimeout(function () {
+    try { go.focus({ preventScroll: true }); } catch (e) { go.focus(); }
+  }, 80);
+})();
+</script>
 
 <!-- ============ LOADER ============ -->
 <div class="loader" id="loader">
@@ -223,6 +298,8 @@
 
     <div class="grid" id="carGrid" aria-live="polite"></div>
 
+    <noscript><p class="noscript">المعروضات بتظهر لما الجافاسكريبت يكون شغال في المتصفح. كلمنا على 0100 000 0000 وهنبعتلك كل المتاح.</p></noscript>
+
     <div class="empty" id="emptyState" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       <h3>مفيش نتايج مطابقة</h3>
@@ -373,7 +450,7 @@
         </li>
         <li class="reveal" data-delay="4">
           <span class="contact__ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-          <div><strong>إيميل</strong><p><a href="mailto:hello@elaseel-motors.com">hello@elaseel-motors.com</a></p></div>
+          <div><strong>إيميل</strong><p><a href="mailto:hello@elshazly-motors.com">hello@elshazly-motors.com</a></p></div>
         </li>
       </ul>
     </div>
